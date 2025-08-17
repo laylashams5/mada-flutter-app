@@ -32,13 +32,16 @@ class TextfieldInputWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const EdgeInsets textFieldPadding =
-        EdgeInsets.symmetric(vertical: 12, horizontal: 12);
+        EdgeInsets.symmetric(vertical: 8, horizontal: 8);
     final themeProvider = Provider.of<ThemeProvider>(context);
 
     return Container(
       decoration: BoxDecoration(
-        color:themeProvider.isDarkMode ? darkBackgroundColor :accentColor,
-        borderRadius: BorderRadius.circular(15),
+        color: themeProvider.isDarkMode ? darkBackgroundColor : whiteColor,
+        borderRadius: BorderRadius.circular(8),        border: Border.all(
+          color: grayColor.withOpacity(0.3),
+          width: 1,
+        ),
       ),
       child: TextField(
         controller: controller,
@@ -46,10 +49,10 @@ class TextfieldInputWidget extends StatelessWidget {
         obscureText: isPasswordField ? obscureText : false,
         decoration: InputDecoration(
           hintText: hintText,
-          hintStyle: const TextStyle(
-            color: grayColor,
+          hintStyle:  TextStyle(
+            color: grayColor.withOpacity(0.7),
             fontSize: 14,
-            fontWeight: FontWeight.w500,
+            fontWeight: FontWeight.w400,
           ),
           border: InputBorder.none,
           focusedBorder: InputBorder.none,
@@ -58,8 +61,8 @@ class TextfieldInputWidget extends StatelessWidget {
           suffixIcon: isPasswordField
               ? IconButton(
                   icon: Icon(
-                    obscureText ? Icons.lock_outline : Icons.lock_open_outlined,
-                    color: grayColor,
+                    obscureText ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                    color: lightBlackColor.withOpacity(0.7),
                   ),
                   onPressed: toggleVisibility,
                 )

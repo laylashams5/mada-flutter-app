@@ -1,20 +1,32 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:mada/helpers/app_constants.dart';
+import 'package:mada/helpers/check_connectivity.dart';
+import 'package:mada/helpers/dialog_helper.dart';
+import 'package:mada/helpers/slide_route.dart';
+import 'package:mada/localization/app_localizations.dart';
+import 'package:mada/screens/auth/login_screen.dart';
+import 'package:mada/screens/auth/verification_screen.dart';
+import 'package:mada/services/api_service.dart';
+import 'package:mada/theme/app_theme.dart';
+import 'package:mada/theme/theme_provider.dart';
+import 'package:mada/widgets/custom_button_widget.dart';
+import 'package:mada/widgets/textfield_input_widget.dart';
+import 'package:provider/provider.dart';
 
-import '../../config/app_config.dart';
-import '../../theme/app_theme.dart';
+import '../../localization/localization_provider.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
-  const ForgotPasswordScreen({super.key});
-
   @override
-  State<ForgotPasswordScreen> createState() => _ForgotPasswordScreenState();
+  _ForgotPasswordScreenState createState() => _ForgotPasswordScreenState();
 }
 
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
+  final TextEditingController _emailController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
-  final _emailController = TextEditingController();
   bool _isLoading = false;
-  bool _isEmailSent = false;
+  final apiService = ApiService();
 
   @override
   void dispose() {
@@ -22,290 +34,222 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     super.dispose();
   }
 
-  void _handleResetPassword() async {
+  Future<void> _handleForgotPassword() async {
     if (_formKey.currentState!.validate()) {
       setState(() {
         _isLoading = true;
       });
 
-      // Simulate API call
-      await Future.delayed(const Duration(seconds: 2));
+      try {
+        bool isConnected = await isInternetConnected();
+        if (!isConnected) {
+          DialogHelper().showErrorMessage(
+              context, AppLocalizations.of(context)!.translate('nointernet'));
+          return;
+        }
 
-      setState(() {
-        _isLoading = false;
-        _isEmailSent = true;
-      });
-    }
-  }
+        final languageProvider = context.read<LocalizationProvider>();
+        final resetResult = await apiService.postData(
+            'auth/forgot-password',
+            {
+              "email": _emailController.text,
+            },
+            '',
+            languageProvider.locale.languageCode);
 
-  void _handleResendEmail() async {
-    setState(() {
-      _isLoading = true;
-    });
+        if (resetResult['success'] == true) {
+          DialogHelper().showSuccessMessage(context,
+              AppLocalizations.of(context)!.translate('reset_code_sent'));
 
-    // Simulate API call
-    await Future.delayed(const Duration(seconds: 2));
-
-    setState(() {
-      _isLoading = false;
-    });
-
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text('تم إرسال رابط إعادة تعيين كلمة المرور مرة أخرى'),
-          backgroundColor:successColor,
-        ),
-      );
+          Navigator.pushReplacement(
+            context,
+            SlideRoute(
+              screen: VerificationScreen(
+                email: _emailController.text,
+                verificationType: 'forgot_password',
+              ),
+              duration: const Duration(milliseconds: 500),
+            ),
+          );
+        } else {
+          String errorMsg = resetResult['message'];
+          if (resetResult['errors'] != null) {
+            final errors = resetResult['errors'] as Map<String, dynamic>;
+            errors.forEach((key, value) {
+              if (value is List && value.isNotEmpty) {
+                errorMsg += '\n- ${value.first}';
+              }
+            });
+          }
+          DialogHelper().showErrorMessage(context, errorMsg);
+        }
+      } catch (e) {
+        DialogHelper().showErrorMessage(
+            context, AppLocalizations.of(context)!.translate('reset_failed'));
+      } finally {
+        setState(() {
+          _isLoading = false;
+        });
+      }
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final languageProvider = Provider.of<LocalizationProvider>(context);
+    final themeProvider = Provider.of<ThemeProvider>(context);
+    const double inputWidth = 350;
+
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+      statusBarColor: themeProvider.isDarkMode ? blackColor : whiteColor,
+      statusBarIconBrightness:
+          themeProvider.isDarkMode ? Brightness.light : Brightness.dark,
+    ));
+
     return Scaffold(
-      backgroundColor:backgroundColor,
-      appBar: AppBar(
-        title: const Text('نسيت كلمة المرور'),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios),
-          onPressed: () => Navigator.pop(context),
-        ),
-      ),
-      body: SafeArea(
+      backgroundColor: themeProvider.isDarkMode ? blackColor : whiteColor,
+      extendBodyBehindAppBar: true,
+      body: GestureDetector(
+        onTap: () => FocusScope.of(context).unfocus(),
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(AppConfig.defaultPadding),
-          child: Form(
-            key: _formKey,
+          child: SizedBox(
+            height: MediaQuery.of(context).size.height,
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SizedBox(height: 40),
-                
-                // Header
-                Center(
-                  child: Column(
-                    children: [
-                      Container(
-                        width: 100,
-                        height: 100,
-                        decoration: BoxDecoration(
-                          color:warningColor,
-                          borderRadius: BorderRadius.circular(50),
-                        ),
-                        child: const Icon(
-                          Icons.lock_reset,
-                          size: 50,
-                          color: Colors.white,
-                        ),
-                      ),
-                      const SizedBox(height: 24),
-                      Text(
-                        'نسيت كلمة المرور؟',
-                        style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                          color:textPrimaryColor,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 16),
-                      Text(
-                        'لا تقلق! يمكننا مساعدتك في إعادة تعيين كلمة المرور الخاصة بك. أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة التعيين.',
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color:textSecondaryColor,
-                          height: 1.5,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
-                  ),
-                ),
-                
-                const SizedBox(height: 40),
-                
-                if (!_isEmailSent) ...[
-                  // Reset Password Form
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(AppConfig.largePadding),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text(
-                            'إعادة تعيين كلمة المرور',
-                            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                              color:primaryColor,
-                              fontWeight: FontWeight.w600,
+                Expanded(
+                  child: Center(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      child: Form(
+                        key: _formKey,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            // Logo and Branding
+                            SvgPicture.asset(
+                              AppConstants.splashLogo,
+                              width: 90,
+                              height: 90,
                             ),
-                            textAlign: TextAlign.center,
-                          ),
-                          const SizedBox(height: 32),
-                          
-                          // Email Field
-                          TextFormField(
-                            controller: _emailController,
-                            keyboardType: TextInputType.emailAddress,
-                            textDirection: TextDirection.ltr,
-                            decoration: const InputDecoration(
-                              labelText: 'البريد الإلكتروني',
-                              hintText: 'أدخل بريدك الإلكتروني',
-                              prefixIcon: Icon(Icons.email_outlined),
+                            const SizedBox(height: 40),
+
+                            // Password Recovery Title
+                            Container(
+                              width: inputWidth,
+                              child: Text(
+                                AppLocalizations.of(context)!
+                                    .translate('password_recovery'),
+                                style: TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.bold,
+                                  color: themeProvider.isDarkMode
+                                      ? whiteColor
+                                      : blackColor,
+                                  fontFamily: 'Cairo',
+                                ),
+                              ),
                             ),
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return 'يرجى إدخال البريد الإلكتروني';
-                              }
-                              if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
-                                return 'يرجى إدخال بريد إلكتروني صحيح';
-                              }
-                              return null;
-                            },
-                          ),
-                          
-                          const SizedBox(height: 32),
-                          
-                          // Reset Button
-                          ElevatedButton(
-                            onPressed: _isLoading ? null : _handleResetPassword,
-                            child: _isLoading
-                                ? const SizedBox(
-                                    height: 20,
-                                    width: 20,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                      valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                            const SizedBox(height: 16),
+
+                            // Instructions
+                            Container(
+                              width: inputWidth,
+                              child: Text(
+                                AppLocalizations.of(context)!
+                                    .translate('reset_password_description'),
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: themeProvider.isDarkMode
+                                      ? grayColor
+                                      : lightGrayColor,
+                                  fontFamily: 'Cairo',
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 32),
+
+                            // Email Field
+                            SizedBox(
+                              width: inputWidth,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    AppLocalizations.of(context)!
+                                        .translate('email'),
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w600,
+                                      color: themeProvider.isDarkMode
+                                          ? whiteColor
+                                          : blackColor,
+                                      fontFamily: 'Cairo',
                                     ),
-                                  )
-                                : const Text('إرسال رابط إعادة التعيين'),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ] else ...[
-                  // Success Message
-                  Card(
-                    color:successColor.withOpacity(0.1),
-                    child: Padding(
-                      padding: const EdgeInsets.all(AppConfig.largePadding),
-                      child: Column(
-                        children: [
-                          Icon(
-                            Icons.check_circle_outline,
-                            size: 64,
-                            color:successColor,
-                          ),
-                          const SizedBox(height: 24),
-                          Text(
-                            'تم إرسال الرابط!',
-                            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                              color:successColor,
-                              fontWeight: FontWeight.bold,
+                                  ),
+                                  const SizedBox(height: 8),
+                                  TextfieldInputWidget(
+                                    hintText: AppLocalizations.of(context)!
+                                        .translate('enter_email'),
+                                    controller: _emailController,
+                                    isPasswordField: false,
+                                    keyboardType: TextInputType.emailAddress,
+                                  ),
+                                ],
+                              ),
                             ),
-                            textAlign: TextAlign.center,
-                          ),
-                          const SizedBox(height: 16),
-                          Text(
-                            'تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني. يرجى التحقق من صندوق الوارد الخاص بك.',
-                            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                              color:textSecondaryColor,
-                              height: 1.5,
+                            const SizedBox(height: 32),
+
+                            // Send Confirmation Code Button
+                            SizedBox(
+                              width: inputWidth,
+                              child: CustomButtonWidget(
+                                label: AppLocalizations.of(context)!
+                                    .translate('send_confirmation_code'),
+                                onPressed:
+                                    _isLoading ? null : _handleForgotPassword,
+                                textColor: whiteColor,
+                                backgroundColor: primaryColor,
+                              ),
                             ),
-                            textAlign: TextAlign.center,
-                          ),
-                          const SizedBox(height: 32),
-                          
-                          // Resend Button
-                          OutlinedButton(
-                            onPressed: _isLoading ? null : _handleResendEmail,
-                            child: _isLoading
-                                ? const SizedBox(
-                                    height: 20,
-                                    width: 20,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                      valueColor: AlwaysStoppedAnimation<Color>(primaryColor),
+                            const SizedBox(height: 40),
+
+                            // Back to Login Link
+                            GestureDetector(
+                              onTap: () {
+                                Navigator.pushReplacement(
+                                  context,
+                                  SlideRoute(
+                                    screen: LoginScreen(),
+                                    duration: const Duration(milliseconds: 500),
+                                  ),
+                                );
+                              },
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    AppLocalizations.of(context)!
+                                        .translate('back_to_login'),
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      fontFamily: 'Cairo',
+                                      color: primaryColor,
+                                      fontWeight: FontWeight.w500,
                                     ),
-                                  )
-                                : const Text('إعادة إرسال الرابط'),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-                
-                const SizedBox(height: 32),
-                
-                // Additional Help
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(AppConfig.largePadding),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'نصائح مفيدة:',
-                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            color:primaryColor,
-                            fontWeight: FontWeight.w600,
-                          ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Icon(
+                                    Icons.arrow_forward_ios,
+                                    size: 16,
+                                    color: primaryColor,
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 32),
+                          ],
                         ),
-                        const SizedBox(height: 16),
-                        _buildHelpItem(
-                          Icons.check_circle_outline,
-                          'تأكد من إدخال البريد الإلكتروني الصحيح',
-                        ),
-                        const SizedBox(height: 12),
-                        _buildHelpItem(
-                          Icons.check_circle_outline,
-                          'تحقق من مجلد الرسائل غير المرغوب فيها',
-                        ),
-                        const SizedBox(height: 12),
-                        _buildHelpItem(
-                          Icons.check_circle_outline,
-                          'انتظر بضع دقائق قبل إعادة المحاولة',
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                
-                const SizedBox(height: 24),
-                
-                // Back to Login
-                Center(
-                  child: TextButton.icon(
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-                    icon: const Icon(Icons.arrow_back),
-                    label: const Text('العودة إلى تسجيل الدخول'),
-                  ),
-                ),
-                
-                const SizedBox(height: 20),
-                
-                // Contact Support
-                Center(
-                  child: Text(
-                    'هل تحتاج إلى مساعدة؟ ',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color:textSecondaryColor,
-                    ),
-                  ),
-                ),
-                Center(
-                  child: TextButton(
-                    onPressed: () {
-                      // Navigate to support
-                    },
-                    child: Text(
-                      'تواصل مع الدعم الفني',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color:primaryColor,
-                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),
@@ -317,25 +261,4 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       ),
     );
   }
-
-  Widget _buildHelpItem(IconData icon, String text) {
-    return Row(
-      children: [
-        Icon(
-          icon,
-          size: 20,
-          color:successColor,
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Text(
-            text,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color:textSecondaryColor,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-} 
+}

@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
-const Color primaryColor = Color(0xFFce3357);
-const Color secondaryColor = Color(0xFF8CCB9B);
+const Color primaryColor = Color(0xFF16999A);
+const Color secondaryColor = Color(0xFF1CB5B5);
 const Color darksecondaryColor = Color(0xFF527B5B);
 const Color blackColorDark = Color(0xFF343B4A);
 const Color blueColor = Color(0xFF3b5999);
-const Color pinkColor = Color(0xFFea5f89);
 const Color greenColor = Color(0xFF34C366);
 const Color darkGreenColor = Color(0xFF194518);
 const Color purpleColor = Color(0xFF5D3ED5);

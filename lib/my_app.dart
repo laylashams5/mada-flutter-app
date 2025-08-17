@@ -6,7 +6,6 @@ import 'package:mada/localization/localization_provider.dart';
 import 'package:mada/screens/auth/edit_profile_screen.dart';
 import 'package:mada/screens/auth/login_screen.dart';
 import 'package:mada/screens/auth/reset_password_screen.dart';
-import 'package:mada/screens/auth/verify_otp_screen.dart';
 import 'package:mada/screens/home/navbar_screen.dart';
 import 'package:mada/screens/intro/splash_screen.dart';
 import 'package:mada/theme/theme_provider.dart';
@@ -61,9 +60,11 @@ class MyApp extends StatelessWidget {
       builder: DevicePreview.appBuilder,
       routes: {
         '/login': (context) => LoginScreen(),
-        '/verify-otp': (context) => VerifyOTPScreen(),
         '/edit-profile': (context) => EditProfileScreen(),
-        '/reset-password': (context) => ResetPasswordScreen(),
+        '/reset-password': (context) => ResetPasswordScreen(
+              email: '',
+              verificationCode: '',
+            ),
         '/navbar': (context) => NavbarScreen()
       },
     );

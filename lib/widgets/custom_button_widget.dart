@@ -36,7 +36,7 @@ class CustomButtonWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool isDisabled = onPressed == null;
     return SizedBox(
-      height: 45.0,
+      height: 50.0,
       width: width,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
@@ -44,11 +44,11 @@ class CustomButtonWidget extends StatelessWidget {
               isDisabled ? disabledBackgroundColor : backgroundColor,
           foregroundColor: isDisabled ? disabledBackgroundColor : textColor,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(15.0),
+            borderRadius: BorderRadius.circular(8.0),
             side: BorderSide(color: borderColor ?? withoutColor, width: 0.5),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-          elevation: 0,
+          elevation: 1,
         ).copyWith(
           overlayColor: WidgetStateProperty.all(withoutColor),
           splashFactory: NoSplash.splashFactory,

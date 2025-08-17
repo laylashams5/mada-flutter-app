@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:mada/helpers/app_constants.dart';
 import 'package:mada/helpers/shared_preferences.dart';
 import 'package:mada/localization/app_localizations.dart';
@@ -18,15 +19,23 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen>
     with TickerProviderStateMixin {
   bool isLoggedIn = false;
-  late AnimationController _logoController;
-  late AnimationController _textController;
-  late AnimationController _progressController;
 
+  late AnimationController _logoController;
   late Animation<double> _logoFadeAnimation;
   late Animation<double> _logoScaleAnimation;
+  late Animation<double> _progressAnimation;
+  late AnimationController _progressController;
+  late AnimationController _textController;
   late Animation<double> _textFadeAnimation;
   late Animation<Offset> _textSlideAnimation;
-  late Animation<double> _progressAnimation;
+
+  @override
+  void dispose() {
+    _logoController.dispose();
+    _textController.dispose();
+    _progressController.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -137,60 +146,12 @@ class _SplashScreenState extends State<SplashScreen>
         },
       ),
     );
-    
+
     if (!isLoggedIn) {
       Navigator.pushNamedAndRemoveUntil(context, '/login', (route) => false);
     } else {
       Navigator.pushNamedAndRemoveUntil(context, '/navbar', (route) => false);
     }
-    
-  }
-
-  @override
-  void dispose() {
-    _logoController.dispose();
-    _textController.dispose();
-    _progressController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final themeProvider = Provider.of<ThemeProvider>(context);
-    final languageProvider = Provider.of<LocalizationProvider>(context);
-
-    return Scaffold(
-      backgroundColor:
-          themeProvider.isDarkMode ? darkBackgroundColor : lightBackgroundColor,
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: themeProvider.isDarkMode
-                ? [darkSurfaceColor, darkBackgroundColor]
-                : [lightSurfaceColor, lightBackgroundColor],
-          ),
-        ),
-        child: SafeArea(
-          child: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Spacer(flex: 2),
-                _buildAnimatedLogo(themeProvider),
-                SizedBox(height: 40),
-                _buildAnimatedText(themeProvider, languageProvider),
-                SizedBox(height: 60),
-                _buildAnimatedProgress(themeProvider, languageProvider),
-                Spacer(flex: 3),
-                _buildFooter(themeProvider, languageProvider),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
   }
 
   Widget _buildAnimatedLogo(ThemeProvider themeProvider) {
@@ -205,77 +166,29 @@ class _SplashScreenState extends State<SplashScreen>
               width: 130,
               height: 130,
               child: (themeProvider.isDarkMode == false)
-                  ? Image.asset(
-                      AppConstants.logo,
+                  ? SvgPicture.asset(
+                      AppConstants.splashLogo,
                       height: 50,
                       errorBuilder: (context, error, stackTrace) {
                         return Icon(
-                          Icons.palette_outlined,
+                          Icons.photo_outlined,
                           size: 100,
                           color: primaryColor,
                         );
                       },
                     )
-                  : Image.asset(
-                      AppConstants.logo,
+                  : SvgPicture.asset(
+                      AppConstants.splashLogo,
                       height: 50,
                       color: whiteColor,
                       errorBuilder: (context, error, stackTrace) {
                         return Icon(
-                          Icons.palette_outlined,
+                          Icons.photo_outlined,
                           size: 100,
                           color: primaryColor,
                         );
                       },
                     ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildAnimatedText(
-      ThemeProvider themeProvider, LocalizationProvider languageProvider) {
-    final localizations = AppLocalizations.of(context)!;
-
-    return AnimatedBuilder(
-      animation: _textController,
-      builder: (context, child) {
-        return FadeTransition(
-          opacity: _textFadeAnimation,
-          child: SlideTransition(
-            position: _textSlideAnimation,
-            child: Column(
-              children: [
-                Text(
-                  localizations.translate('appTitle'),
-                  style: TextStyle(
-                    fontSize: 25,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 2.0,
-                    color: themeProvider.isDarkMode ? whiteColor : blackColor,
-                    fontFamily: languageProvider.locale.languageCode == 'en'
-                        ? 'Tajawal'
-                        : 'Cairo',
-                  ),
-                ),
-                SizedBox(height: 12),
-                Text(
-                  localizations.translate('app_subtitle'),
-                  style: TextStyle(
-                    fontSize: 16,
-                    color:
-                        themeProvider.isDarkMode ? grayColor : lightGrayColor,
-                    fontWeight: FontWeight.w500,
-                    letterSpacing: 0.5,
-                    fontFamily: languageProvider.locale.languageCode == 'en'
-                        ? 'Tajawal'
-                        : 'Cairo',
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-              ],
             ),
           ),
         );
@@ -295,26 +208,14 @@ class _SplashScreenState extends State<SplashScreen>
           child: Column(
             children: [
               SizedBox(
-                width: 60,
-                height: 60,
+                width: 50,
+                height: 50,
                 child: CircularProgressIndicator(
-                  strokeWidth: 4,
-                  valueColor: AlwaysStoppedAnimation<Color>(pinkColor),
+                  strokeWidth: 6,
+                  valueColor: AlwaysStoppedAnimation<Color>(secondaryColor),
                   backgroundColor: themeProvider.isDarkMode
                       ? darkSurfaceColor
-                      : primaryColor,
-                ),
-              ),
-              SizedBox(height: 16),
-              Text(
-                localizations.translate('loading'),
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                  color: themeProvider.isDarkMode ? whiteColor : blackColor,
-                  fontFamily: languageProvider.locale.languageCode == 'en'
-                      ? 'Tajawal'
-                      : 'Cairo',
+                      : primaryColor.withOpacity(0.2),
                 ),
               ),
             ],
@@ -324,61 +225,42 @@ class _SplashScreenState extends State<SplashScreen>
     );
   }
 
-  Widget _buildFooter(
-      ThemeProvider themeProvider, LocalizationProvider languageProvider) {
-    final localizations = AppLocalizations.of(context)!;
-    return AnimatedBuilder(
-      animation: _textController,
-      builder: (context, child) {
-        return FadeTransition(
-          opacity: _textFadeAnimation,
-          child: Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    width: 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      color: themeProvider.isDarkMode
-                          ? grayColor
-                          : blackColor.withOpacity(0.6),
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                  SizedBox(width: 8),
-                  Text(
-                    localizations.translate('powered_by_mada'),
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w400,
-                      color: themeProvider.isDarkMode
-                          ? grayColor
-                          : blackColor.withOpacity(0.8),
-                      fontFamily: languageProvider.locale.languageCode == 'en'
-                          ? 'Tajawal'
-                          : 'Cairo',
-                    ),
-                  ),
-                  SizedBox(width: 8),
-                  Container(
-                    width: 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      color: themeProvider.isDarkMode
-                          ? grayColor
-                          : blackColor.withOpacity(0.6),
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 20),
-            ],
+  @override
+  Widget build(BuildContext context) {
+    final themeProvider = Provider.of<ThemeProvider>(context);
+    final languageProvider = Provider.of<LocalizationProvider>(context);
+
+    return Scaffold(
+        backgroundColor: themeProvider.isDarkMode
+            ? darkBackgroundColor
+            : lightBackgroundColor,
+        body: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: themeProvider.isDarkMode
+                  ? [darkSurfaceColor, darkBackgroundColor]
+                  : [lightSurfaceColor, lightBackgroundColor],
+            ),
           ),
-        );
-      },
-    );
+          child: SafeArea(
+            child: Column(
+              children: [
+                Spacer(flex: 4),
+                Center(
+                  child: Column(
+                    children: [
+                      _buildAnimatedProgress(themeProvider, languageProvider),
+                      SizedBox(height: 60),
+                      _buildAnimatedLogo(themeProvider),
+                    ],
+                  ),
+                ),
+                SizedBox(height: 80),
+              ],
+            ),
+          ),
+        ));
   }
 }

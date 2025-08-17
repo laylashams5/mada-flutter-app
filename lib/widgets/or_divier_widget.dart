@@ -20,26 +20,28 @@ class OrDividerWidget extends StatelessWidget {
       children: <Widget>[
         Expanded(
           child: Container(
-            margin: const EdgeInsets.only(right: 10.0),
+            margin: const EdgeInsets.only(right: 15.0),
             child: Divider(
               color: lineColor,
               height: lineHeight,
-              thickness: 0.2,
+              thickness: 0.4,
             ),
           ),
         ),
+        const SizedBox(width: 10),
         Text(
           AppLocalizations.of(context)!.translate('or'),
           style: TextStyle(
-              color: textColor, fontWeight: FontWeight.bold, fontSize: 18),
+              color: textColor, fontWeight: FontWeight.bold, fontSize: 14),
         ),
+        const SizedBox(width: 10),
         Expanded(
           child: Container(
-            margin: const EdgeInsets.only(left: 10.0),
+            margin: const EdgeInsets.only(left: 15.0),
             child: Divider(
               color: lineColor,
               height: lineHeight,
-              thickness: 0.2,
+              thickness: 0.4,
             ),
           ),
         ),
