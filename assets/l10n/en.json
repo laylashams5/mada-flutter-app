@@ -60,6 +60,8 @@
     "reset_failed": "Failed to send reset code",
     "confirm_reset_code": "Confirm Reset Code",
     "reset_password": "Reset Password",
+    "enter_new_password": "Enter New Password",
+    "confirm_new_password": "Confirm New Password",
     "new_password_different": "The new password must be different from previously used passwords",
     "new_password": "New Password",
     "save_password": "Save Password",

@@ -60,6 +60,8 @@
     "reset_failed": "فشل في إرسال رمز التأكيد",
     "confirm_reset_code": "تأكيد رمز الاستعادة",
     "reset_password": "إعادة تعيين كلمة المرور",
+    "enter_new_password": "أدخل كلمة المرور الجديدة",
+    "confirm_new_password": "تأكيد كلمة المرور الجديدة",
     "new_password_different": "يجب أن تكون كلمة المرور الجديدة مختلفة عن كلمات المرور المستخدمة سابقا",
     "new_password": "كلمة المرور الجديدة",
     "save_password": "حفظ كلمة المرور",

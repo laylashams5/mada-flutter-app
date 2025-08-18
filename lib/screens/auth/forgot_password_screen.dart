@@ -99,6 +99,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     final languageProvider = Provider.of<LocalizationProvider>(context);
     final themeProvider = Provider.of<ThemeProvider>(context);
     const double inputWidth = 350;
+    final bool isRTL = languageProvider.locale.languageCode == 'ar';
 
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
       statusBarColor: themeProvider.isDarkMode ? blackColor : whiteColor,
@@ -109,152 +110,157 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     return Scaffold(
       backgroundColor: themeProvider.isDarkMode ? blackColor : whiteColor,
       extendBodyBehindAppBar: true,
-      body: GestureDetector(
-        onTap: () => FocusScope.of(context).unfocus(),
-        child: SingleChildScrollView(
-          child: SizedBox(
-            height: MediaQuery.of(context).size.height,
-            child: Column(
-              children: [
-                Expanded(
-                  child: Center(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: Form(
-                        key: _formKey,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            // Logo and Branding
-                            SvgPicture.asset(
-                              AppConstants.splashLogo,
-                              width: 90,
-                              height: 90,
-                            ),
-                            const SizedBox(height: 40),
+      body: Directionality(
+        textDirection: isRTL ? TextDirection.rtl : TextDirection.ltr,
+        child: GestureDetector(
+          onTap: () => FocusScope.of(context).unfocus(),
+          child: SingleChildScrollView(
+            child: SizedBox(
+              height: MediaQuery.of(context).size.height,
+              child: Column(
+                children: [
+                  Expanded(
+                    child: Center(
+                      child: SingleChildScrollView(
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                        child: Form(
+                          key: _formKey,
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              // Logo and Branding
+                              SvgPicture.asset(
+                                AppConstants.splashLogo,
+                                width: 90,
+                                height: 90,
+                              ),
+                              const SizedBox(height: 40),
 
-                            // Password Recovery Title
-                            Container(
-                              width: inputWidth,
-                              child: Text(
-                                AppLocalizations.of(context)!
-                                    .translate('password_recovery'),
-                                style: TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
-                                  color: themeProvider.isDarkMode
-                                      ? whiteColor
-                                      : blackColor,
-                                  fontFamily: 'Cairo',
+                              // Password Recovery Title
+                              Container(
+                                width: inputWidth,
+                                child: Text(
+                                  AppLocalizations.of(context)!
+                                      .translate('password_recovery'),
+                                  style: TextStyle(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.bold,
+                                    color: themeProvider.isDarkMode
+                                        ? whiteColor
+                                        : blackColor,
+                                    fontFamily: 'Cairo',
+                                  ),
+                                  textAlign: isRTL ? TextAlign.right : TextAlign.left,
                                 ),
                               ),
-                            ),
-                            const SizedBox(height: 16),
+                              const SizedBox(height: 16),
 
-                            // Instructions
-                            Container(
-                              width: inputWidth,
-                              child: Text(
-                                AppLocalizations.of(context)!
-                                    .translate('reset_password_description'),
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: themeProvider.isDarkMode
-                                      ? grayColor
-                                      : lightGrayColor,
-                                  fontFamily: 'Cairo',
-                                  fontWeight: FontWeight.w400,
+                              // Instructions
+                              Container(
+                                width: inputWidth,
+                                child: Text(
+                                  AppLocalizations.of(context)!
+                                      .translate('reset_password_description'),
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: themeProvider.isDarkMode
+                                        ? grayColor
+                                        : lightGrayColor,
+                                    fontFamily: 'Cairo',
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                  textAlign: isRTL ? TextAlign.right : TextAlign.left,
                                 ),
                               ),
-                            ),
-                            const SizedBox(height: 32),
+                              const SizedBox(height: 32),
 
-                            // Email Field
-                            SizedBox(
-                              width: inputWidth,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    AppLocalizations.of(context)!
-                                        .translate('email'),
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w600,
-                                      color: themeProvider.isDarkMode
-                                          ? whiteColor
-                                          : blackColor,
-                                      fontFamily: 'Cairo',
+                              // Email Field
+                              SizedBox(
+                                width: inputWidth,
+                                child: Column(
+                                  crossAxisAlignment: isRTL ? CrossAxisAlignment.start : CrossAxisAlignment.end,
+                                  children: [
+                                    Text(
+                                      AppLocalizations.of(context)!
+                                          .translate('email'),
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600,
+                                        color: themeProvider.isDarkMode
+                                            ? whiteColor
+                                            : blackColor,
+                                        fontFamily: 'Cairo',
+                                      ),
                                     ),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  TextfieldInputWidget(
-                                    hintText: AppLocalizations.of(context)!
-                                        .translate('enter_email'),
-                                    controller: _emailController,
-                                    isPasswordField: false,
-                                    keyboardType: TextInputType.emailAddress,
-                                  ),
-                                ],
+                                    const SizedBox(height: 8),
+                                    TextfieldInputWidget(
+                                      hintText: AppLocalizations.of(context)!
+                                          .translate('enter_email'),
+                                      controller: _emailController,
+                                      isPasswordField: false,
+                                      keyboardType: TextInputType.emailAddress,
+                                    ),
+                                  ],
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 32),
+                              const SizedBox(height: 32),
 
-                            // Send Confirmation Code Button
-                            SizedBox(
-                              width: inputWidth,
-                              child: CustomButtonWidget(
-                                label: AppLocalizations.of(context)!
-                                    .translate('send_confirmation_code'),
-                                onPressed:
-                                    _isLoading ? null : _handleForgotPassword,
-                                textColor: whiteColor,
-                                backgroundColor: primaryColor,
+                              // Send Confirmation Code Button
+                              SizedBox(
+                                width: inputWidth,
+                                child: CustomButtonWidget(
+                                  label: AppLocalizations.of(context)!
+                                      .translate('send_confirmation_code'),
+                                  onPressed:
+                                      _isLoading ? null : _handleForgotPassword,
+                                  textColor: whiteColor,
+                                  backgroundColor: primaryColor,
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 40),
+                              const SizedBox(height: 40),
 
-                            // Back to Login Link
-                            GestureDetector(
-                              onTap: () {
-                                Navigator.pushReplacement(
-                                  context,
-                                  SlideRoute(
-                                    screen: LoginScreen(),
-                                    duration: const Duration(milliseconds: 500),
-                                  ),
-                                );
-                              },
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    AppLocalizations.of(context)!
-                                        .translate('back_to_login'),
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      fontFamily: 'Cairo',
+                              // Back to Login Link
+                              GestureDetector(
+                                onTap: () {
+                                  Navigator.pushReplacement(
+                                    context,
+                                    SlideRoute(
+                                      screen: LoginScreen(),
+                                      duration: const Duration(milliseconds: 500),
+                                    ),
+                                  );
+                                },
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      AppLocalizations.of(context)!
+                                          .translate('back_to_login'),
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        fontFamily: 'Cairo',
+                                        color: primaryColor,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Icon(
+                                      Icons.arrow_forward_ios,
+                                      size: 16,
                                       color: primaryColor,
-                                      fontWeight: FontWeight.w500,
                                     ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Icon(
-                                    Icons.arrow_forward_ios,
-                                    size: 16,
-                                    color: primaryColor,
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 32),
-                          ],
+                              const SizedBox(height: 32),
+                            ],
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

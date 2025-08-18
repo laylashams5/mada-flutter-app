@@ -30,8 +30,7 @@ class ResetPasswordScreen extends StatefulWidget {
 
 class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   final TextEditingController _newPasswordController = TextEditingController();
-  final TextEditingController _confirmPasswordController =
-      TextEditingController();
+  final TextEditingController _confirmPasswordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
   bool _isLoading = false;
   bool _isNewPasswordVisible = false;
@@ -48,8 +47,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   Future<void> _handleResetPassword() async {
     if (_formKey.currentState!.validate()) {
       if (_newPasswordController.text != _confirmPasswordController.text) {
-        DialogHelper().showErrorMessage(context,
-            AppLocalizations.of(context)!.translate('passwords_not_match'));
+        DialogHelper().showErrorMessage(
+            context, AppLocalizations.of(context)!.translate('passwords_not_match'));
         return;
       }
 
@@ -72,17 +71,15 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               "email": widget.email,
               "code": widget.verificationCode,
               "new_password": _newPasswordController.text,
+              "confirm_password": _confirmPasswordController.text,
             },
             '',
             languageProvider.locale.languageCode);
 
         if (resetResult['success'] == true) {
-          DialogHelper().showSuccessMessage(
-              context,
-              AppLocalizations.of(context)!
-                  .translate('password_reset_success'));
+          DialogHelper().showSuccessMessage(context,
+              AppLocalizations.of(context)!.translate('password_reset_success'));
 
-          // التوجه إلى شاشة تسجيل الدخول
           Navigator.pushNamedAndRemoveUntil(
               context, '/login', (route) => false);
         } else {
@@ -98,8 +95,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
           DialogHelper().showErrorMessage(context, errorMsg);
         }
       } catch (e) {
-        DialogHelper().showErrorMessage(context,
-            AppLocalizations.of(context)!.translate('password_reset_failed'));
+        DialogHelper().showErrorMessage(
+            context, AppLocalizations.of(context)!.translate('reset_failed'));
       } finally {
         setState(() {
           _isLoading = false;
@@ -124,204 +121,195 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     return Scaffold(
       backgroundColor: themeProvider.isDarkMode ? blackColor : whiteColor,
       extendBodyBehindAppBar: true,
-      body: GestureDetector(
-        onTap: () => FocusScope.of(context).unfocus(),
-        child: SingleChildScrollView(
-          child: SizedBox(
-            height: MediaQuery.of(context).size.height,
-            child: Column(
-              children: [
-                Expanded(
-                  child: Center(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: Form(
-                        key: _formKey,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            // Logo and Branding
-                            SvgPicture.asset(
-                              AppConstants.splashLogo,
-                              width: 90,
-                              height: 90,
-                            ),
-                            const SizedBox(height: 40),
+      body: Directionality(
+        textDirection: isRTL ? TextDirection.rtl : TextDirection.ltr,
+        child: GestureDetector(
+          onTap: () => FocusScope.of(context).unfocus(),
+          child: SingleChildScrollView(
+            child: SizedBox(
+              height: MediaQuery.of(context).size.height,
+              child: Column(
+                children: [
+                  Expanded(
+                    child: Center(
+                      child: SingleChildScrollView(
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                        child: Form(
+                          key: _formKey,
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              // Logo and Branding
+                              SvgPicture.asset(
+                                AppConstants.splashLogo,
+                                width: 90,
+                                height: 90,
+                              ),
+                              const SizedBox(height: 40),
 
-                            // Reset Password Title
-                            Container(
-                              width: inputWidth,
-                              child: Text(
-                                AppLocalizations.of(context)!
-                                    .translate('reset_password'),
-                                style: TextStyle(
-                                  fontSize: 24,
-                                  fontWeight: FontWeight.bold,
-                                  color: themeProvider.isDarkMode
-                                      ? whiteColor
-                                      : blackColor,
-                                  fontFamily: 'Cairo',
+                              // Reset Password Title
+                              Container(
+                                width: inputWidth,
+                                child: Text(
+                                  AppLocalizations.of(context)!
+                                      .translate('reset_password'),
+                                  style: TextStyle(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.bold,
+                                    color: themeProvider.isDarkMode
+                                        ? whiteColor
+                                        : blackColor,
+                                    fontFamily: 'Cairo',
+                                  ),
+                                  textAlign: isRTL ? TextAlign.right : TextAlign.left,
                                 ),
                               ),
-                            ),
-                            const SizedBox(height: 16),
+                              const SizedBox(height: 16),
 
-                            // Description
-                            Container(
-                              width: inputWidth,
-                              child: Text(
-                                AppLocalizations.of(context)!
-                                    .translate('new_password_different'),
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: themeProvider.isDarkMode
-                                      ? grayColor
-                                      : blackColor,
-                                  fontFamily: 'Cairo',
-                                  fontWeight: FontWeight.w400,
+                              // Instructions
+                              Container(
+                                width: inputWidth,
+                                child: Text(
+                                  AppLocalizations.of(context)!
+                                      .translate('enter_new_password'),
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: themeProvider.isDarkMode
+                                        ? grayColor
+                                        : lightGrayColor,
+                                    fontFamily: 'Cairo',
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                  textAlign: isRTL ? TextAlign.right : TextAlign.left,
                                 ),
                               ),
-                            ),
-                            const SizedBox(height: 32),
+                              const SizedBox(height: 32),
 
-                            // New Password Field
-                            SizedBox(
-                              width: inputWidth,
-                              child: Column(
-                                crossAxisAlignment: isRTL
-                                    ? CrossAxisAlignment.start
-                                    : CrossAxisAlignment.end,
-                                children: [
-                                  Text(
-                                    AppLocalizations.of(context)!
-                                        .translate('new_password'),
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w600,
-                                      color: themeProvider.isDarkMode
-                                          ? whiteColor
-                                          : blackColor,
-                                      fontFamily: 'Cairo',
+                              // New Password Field
+                              SizedBox(
+                                width: inputWidth,
+                                child: Column(
+                                  crossAxisAlignment: isRTL ? CrossAxisAlignment.start : CrossAxisAlignment.end,
+                                  children: [
+                                    Text(
+                                      AppLocalizations.of(context)!
+                                          .translate('new_password'),
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600,
+                                        color: themeProvider.isDarkMode
+                                            ? whiteColor
+                                            : blackColor,
+                                        fontFamily: 'Cairo',
+                                      ),
                                     ),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  TextfieldInputWidget(
-                                    hintText: '........',
-                                    controller: _newPasswordController,
-                                    isPasswordField: true,
-                                    obscureText: !_isNewPasswordVisible,
-                                    toggleVisibility: () {
-                                      setState(() {
-                                        _isNewPasswordVisible =
-                                            !_isNewPasswordVisible;
-                                      });
-                                    },
-                                    keyboardType: TextInputType.visiblePassword,
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 20),
-
-                            // Confirm Password Field
-                            SizedBox(
-                              width: inputWidth,
-                              child: Column(
-                                crossAxisAlignment: isRTL
-                                    ? CrossAxisAlignment.start
-                                    : CrossAxisAlignment.end,
-                                children: [
-                                  Text(
-                                    AppLocalizations.of(context)!
-                                        .translate('confirm_password'),
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w600,
-                                      color: themeProvider.isDarkMode
-                                          ? whiteColor
-                                          : blackColor,
-                                      fontFamily: 'Cairo',
+                                    const SizedBox(height: 8),
+                                    TextfieldInputWidget(
+                                      hintText: '........',
+                                      controller: _newPasswordController,
+                                      isPasswordField: true,
+                                      obscureText: !_isNewPasswordVisible,
+                                      toggleVisibility: () {
+                                        setState(() {
+                                          _isNewPasswordVisible =
+                                              !_isNewPasswordVisible;
+                                        });
+                                      },
+                                      keyboardType: TextInputType.visiblePassword,
                                     ),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  TextfieldInputWidget(
-                                    hintText: '........',
-                                    controller: _confirmPasswordController,
-                                    isPasswordField: true,
-                                    obscureText: !_isConfirmPasswordVisible,
-                                    toggleVisibility: () {
-                                      setState(() {
-                                        _isConfirmPasswordVisible =
-                                            !_isConfirmPasswordVisible;
-                                      });
-                                    },
-                                    keyboardType: TextInputType.visiblePassword,
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 32),
-
-                            // Save Password Button
-                            SizedBox(
-                              width: inputWidth,
-                              child: CustomButtonWidget(
-                                label: AppLocalizations.of(context)!
-                                    .translate('save_password'),
-                                onPressed:
-                                    _isLoading ? null : _handleResetPassword,
-                                textColor: whiteColor,
-                                backgroundColor: primaryColor,
-                              ),
-                            ),
-                            const SizedBox(height: 40),
-
-                            // Back to Login Link
-                            GestureDetector(
-                              onTap: () {
-                                Navigator.pushNamedAndRemoveUntil(
-                                    context, '/login', (route) => false);
-                              },
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  if (isRTL) ...[
-                                    Icon(
-                                      Icons.arrow_back_ios,
-                                      size: 16,
-                                      color: primaryColor,
-                                    ),
-                                    const SizedBox(width: 8),
                                   ],
-                                  Text(
-                                    AppLocalizations.of(context)!
-                                        .translate('back_to_login'),
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      fontFamily: 'Cairo',
-                                      color: primaryColor,
-                                      fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              const SizedBox(height: 20),
+
+                              // Confirm Password Field
+                              SizedBox(
+                                width: inputWidth,
+                                child: Column(
+                                  crossAxisAlignment: isRTL ? CrossAxisAlignment.start : CrossAxisAlignment.end,
+                                  children: [
+                                    Text(
+                                      AppLocalizations.of(context)!
+                                          .translate('confirm_new_password'),
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600,
+                                        color: themeProvider.isDarkMode
+                                            ? whiteColor
+                                            : blackColor,
+                                        fontFamily: 'Cairo',
+                                      ),
                                     ),
-                                  ),
-                                  if (!isRTL) ...[
+                                    const SizedBox(height: 8),
+                                    TextfieldInputWidget(
+                                      hintText: '........',
+                                      controller: _confirmPasswordController,
+                                      isPasswordField: true,
+                                      obscureText: !_isConfirmPasswordVisible,
+                                      toggleVisibility: () {
+                                        setState(() {
+                                          _isConfirmPasswordVisible =
+                                              !_isConfirmPasswordVisible;
+                                        });
+                                      },
+                                      keyboardType: TextInputType.visiblePassword,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(height: 32),
+
+                              // Reset Password Button
+                              SizedBox(
+                                width: inputWidth,
+                                child: CustomButtonWidget(
+                                  label: AppLocalizations.of(context)!
+                                      .translate('reset_password'),
+                                  onPressed:
+                                      _isLoading ? null : _handleResetPassword,
+                                  textColor: whiteColor,
+                                  backgroundColor: primaryColor,
+                                ),
+                              ),
+                              const SizedBox(height: 40),
+
+                              // Back to Login Link
+                              GestureDetector(
+                                onTap: () {
+                                  Navigator.pushNamedAndRemoveUntil(
+                                      context, '/login', (route) => false);
+                                },
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      AppLocalizations.of(context)!
+                                          .translate('back_to_login'),
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        fontFamily: 'Cairo',
+                                        color: primaryColor,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
                                     const SizedBox(width: 8),
                                     Icon(
-                                      Icons.arrow_back_ios,
+                                      Icons.arrow_forward_ios,
                                       size: 16,
                                       color: primaryColor,
                                     ),
                                   ],
-                                ],
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 32),
-                          ],
+                              const SizedBox(height: 32),
+                            ],
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
