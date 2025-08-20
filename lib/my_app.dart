@@ -6,6 +6,7 @@ import 'package:mada/localization/localization_provider.dart';
 import 'package:mada/screens/auth/edit_profile_screen.dart';
 import 'package:mada/screens/auth/login_screen.dart';
 import 'package:mada/screens/auth/reset_password_screen.dart';
+import 'package:mada/screens/home/home_screen.dart';
 import 'package:mada/screens/home/navbar_screen.dart';
 import 'package:mada/screens/intro/splash_screen.dart';
 import 'package:mada/theme/theme_provider.dart';
@@ -65,7 +66,8 @@ class MyApp extends StatelessWidget {
               email: '',
               verificationCode: '',
             ),
-        '/navbar': (context) => NavbarScreen()
+        '/navbar': (context) => NavbarScreen(),
+        '/home': (context) => HomeScreen()
       },
     );
   }

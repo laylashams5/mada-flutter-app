@@ -189,7 +189,9 @@ class _LoginScreenState extends State<LoginScreen> {
                             Container(
                               width: inputWidth,
                               child: Row(
-                                mainAxisAlignment: isRTL ? MainAxisAlignment.start : MainAxisAlignment.end,
+                                mainAxisAlignment: isRTL
+                                    ? MainAxisAlignment.start
+                                    : MainAxisAlignment.end,
                                 children: [
                                   if (!isRTL) ...[
                                     Text(
@@ -250,7 +252,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                   fontFamily: 'Cairo',
                                   fontWeight: FontWeight.w400,
                                 ),
-                                textAlign: isRTL ? TextAlign.right : TextAlign.left,
+                                textAlign:
+                                    isRTL ? TextAlign.right : TextAlign.left,
                               ),
                             ),
                             const SizedBox(height: 32),
@@ -259,7 +262,9 @@ class _LoginScreenState extends State<LoginScreen> {
                             SizedBox(
                               width: inputWidth,
                               child: Column(
-                                crossAxisAlignment: isRTL ? CrossAxisAlignment.start : CrossAxisAlignment.end,
+                                crossAxisAlignment: isRTL
+                                    ? CrossAxisAlignment.start
+                                    : CrossAxisAlignment.end,
                                 children: [
                                   Text(
                                     AppLocalizations.of(context)!
@@ -287,7 +292,9 @@ class _LoginScreenState extends State<LoginScreen> {
                             SizedBox(
                               width: inputWidth,
                               child: Column(
-                                crossAxisAlignment: isRTL ? CrossAxisAlignment.start : CrossAxisAlignment.end,
+                                crossAxisAlignment: isRTL
+                                    ? CrossAxisAlignment.start
+                                    : CrossAxisAlignment.end,
                                 children: [
                                   Text(
                                     AppLocalizations.of(context)!
@@ -308,7 +315,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                     obscureText: !_isPasswordVisible,
                                     toggleVisibility: () {
                                       setState(() {
-                                        _isPasswordVisible = !_isPasswordVisible;
+                                        _isPasswordVisible =
+                                            !_isPasswordVisible;
                                       });
                                     },
                                     keyboardType: TextInputType.visiblePassword,
@@ -359,8 +367,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                         Navigator.of(context).push(
                                           SlideRoute(
                                             screen: ForgotPasswordScreen(),
-                                            duration:
-                                                const Duration(milliseconds: 500),
+                                            duration: const Duration(
+                                                milliseconds: 500),
                                           ),
                                         );
                                       },
@@ -387,6 +395,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                     .translate('login'),
                                 onPressed: () {
                                   login();
+                                  Navigator.pushNamedAndRemoveUntil(
+                                      context, '/home', (route) => false);
                                 },
                                 textColor: whiteColor,
                                 backgroundColor: primaryColor,
@@ -468,7 +478,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             //     ],
                             //   ),
                             // ),
-                         
+
                             const SizedBox(height: 32),
                           ],
                         ),
