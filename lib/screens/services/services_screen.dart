@@ -4,6 +4,7 @@ import 'package:mada/widgets/custom_button_widget.dart';
 
 import '../../localization/localization_helper.dart';
 import '../../theme/app_theme.dart';
+import 'select_main_procedure_screen.dart';
 
 class ServicesScreen extends StatelessWidget {
   const ServicesScreen({super.key});
@@ -345,7 +346,14 @@ class ServicesScreen extends StatelessWidget {
               child: CustomButtonWidget(
                 label: LocalizationHelper.getString(
                     context, 'add_consultation_request'),
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const SelectMainProcedureScreen(),
+                    ),
+                  );
+                },
                 icon: Icons.add,
                 backgroundColor: appColors.getPrimaryColor(isDarkMode),
                 textColor: whiteColor,
