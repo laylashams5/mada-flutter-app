@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mada/localization/app_localizations.dart';
 import 'package:mada/widgets/custom_button_widget.dart';
 
 import '../../localization/localization_helper.dart';
@@ -9,7 +10,7 @@ class OrderSuccessScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDarkMode = LocalizationHelper.isDarkMode(context);
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final isArabic = LocalizationHelper.isArabic(context);
     final appColors = AppColors();
 
@@ -43,7 +44,7 @@ class OrderSuccessScreen extends StatelessWidget {
                     
                     // Success Message
                     Text(
-                      LocalizationHelper.getString(context, 'request_sent_successfully'),
+                      AppLocalizations.of(context)!.translate('request_sent_successfully'),
                       style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
@@ -55,7 +56,7 @@ class OrderSuccessScreen extends StatelessWidget {
                     const SizedBox(height: 12),
                     
                     Text(
-                      LocalizationHelper.getString(context, 'request_review_notification'),
+                      AppLocalizations.of(context)!.translate('request_review_notification'),
                       style: TextStyle(
                         fontSize: 16,
                         color: appColors.getTextSecondaryColor(isDarkMode),
@@ -87,7 +88,7 @@ class OrderSuccessScreen extends StatelessWidget {
                       child: Column(
                         children: [
                           Text(
-                            LocalizationHelper.getString(context, 'order_details'),
+                            AppLocalizations.of(context)!.translate('order_details'),
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
@@ -97,32 +98,39 @@ class OrderSuccessScreen extends StatelessWidget {
                           const SizedBox(height: 16),
                           
                           _buildDetailRow(
-                            LocalizationHelper.getString(context, 'request_number'),
+                            AppLocalizations.of(context)!.translate('request_number'),
                             'REQ-647832',
+                            isDarkMode,
                           ),
                           _buildDetailRow(
-                            LocalizationHelper.getString(context, 'state'),
-                            '00 ${LocalizationHelper.getString(context, 'all_states')}',
+                            AppLocalizations.of(context)!.translate('state'),
+                            '00 ${AppLocalizations.of(context)!.translate('all_states')}',
+                            isDarkMode,
                           ),
                           _buildDetailRow(
-                            LocalizationHelper.getString(context, 'procedure'),
-                            '01 ${LocalizationHelper.getString(context, 'main_procedure')}',
+                            AppLocalizations.of(context)!.translate('procedure'),
+                            '01 ${AppLocalizations.of(context)!.translate('main_procedure')}',
+                            isDarkMode,
                           ),
                           _buildDetailRow(
-                            LocalizationHelper.getString(context, 'ministry'),
-                            LocalizationHelper.getString(context, 'urban_planning_ministry'),
+                            AppLocalizations.of(context)!.translate('ministry'),
+                            AppLocalizations.of(context)!.translate('urban_planning_ministry'),
+                            isDarkMode,
                           ),
                           _buildDetailRow(
-                            LocalizationHelper.getString(context, 'department'),
-                            LocalizationHelper.getString(context, 'building_licensing_department'),
+                            AppLocalizations.of(context)!.translate('department'),
+                            AppLocalizations.of(context)!.translate('building_licensing_department'),
+                            isDarkMode,
                           ),
                           _buildDetailRow(
-                            LocalizationHelper.getString(context, 'branch'),
-                            LocalizationHelper.getString(context, 'branch_0001'),
+                            AppLocalizations.of(context)!.translate('branch'),
+                            AppLocalizations.of(context)!.translate('branch_0001'),
+                            isDarkMode,
                           ),
                           _buildDetailRow(
-                            LocalizationHelper.getString(context, 'section'),
-                            LocalizationHelper.getString(context, 'section_0001'),
+                            AppLocalizations.of(context)!.translate('section'),
+                            AppLocalizations.of(context)!.translate('section_0001'),
+                            isDarkMode,
                           ),
                         ],
                       ),
@@ -138,7 +146,7 @@ class OrderSuccessScreen extends StatelessWidget {
               margin: const EdgeInsets.only(bottom: 20),
               child: CustomButtonWidget(
                 backgroundColor: appColors.getPrimaryColor(isDarkMode),
-                label: LocalizationHelper.getString(context, 'my_procedures_list'),
+                label: AppLocalizations.of(context)!.translate('my_procedures_list'),
                 textColor: whiteColor,
                 onPressed: () {
                   Navigator.popUntil(context, (route) => route.isFirst);
@@ -151,7 +159,7 @@ class OrderSuccessScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildDetailRow(String label, String value) {
+  Widget _buildDetailRow(String label, String value, bool isDarkMode) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
@@ -166,10 +174,10 @@ class OrderSuccessScreen extends StatelessWidget {
           ),
           Text(
             value,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
-              color: blackColor,
+              color: isDarkMode ? whiteColor : blackColor,
             ),
           ),
         ],

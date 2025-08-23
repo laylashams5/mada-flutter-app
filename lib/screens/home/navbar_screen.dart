@@ -20,7 +20,7 @@ class _NavbarScreenState extends State<NavbarScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isDarkMode = LocalizationHelper.isDarkMode(context);
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final isArabic = LocalizationHelper.isArabic(context);
     final appColors = AppColors();
 
@@ -36,8 +36,8 @@ class _NavbarScreenState extends State<NavbarScreen> {
                 index: _selectedIndex,
                 children: [
                   const ServicesScreen(),
-                  const ServicesListScreen(),
                   const TasksScreen(),
+                  const ServicesListScreen(),
                   const ProfileScreen(),
                 ],
               ),
@@ -72,7 +72,6 @@ class _NavbarScreenState extends State<NavbarScreen> {
         ],
       ),
       child: Row(
-        textDirection: LocalizationHelper.getTextDirection(context),
         children: [
           // Services Tab (الخدمات)
           Expanded(

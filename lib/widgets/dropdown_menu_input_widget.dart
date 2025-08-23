@@ -26,14 +26,18 @@ class DropdownMenuInputWidget<T> extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-          color:
-              themeProvider.isDarkMode == true ? darkBackgroundColor : accentColor,
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(width: 0, color: withoutColor)),
-      height: 45,
+          color: themeProvider.isDarkMode == true
+              ? darkBackgroundColor
+              : whiteColor,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(
+            color: grayColor.withOpacity(0.3),
+            width: 1,
+          )),
+      height: 50,
       child: DropdownButtonFormField<T>(
         dropdownColor:
-            themeProvider.isDarkMode == true ? lightBlackColor : accentColor,
+            themeProvider.isDarkMode == true ? lightBlackColor : whiteColor,
         decoration: InputDecoration(
           hintText: hintText,
           hintStyle: const TextStyle(

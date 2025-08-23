@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:mada/localization/app_localizations.dart';
 import 'package:mada/screens/services/order_details_screen.dart';
 import 'package:mada/widgets/custom_button_widget.dart';
+import 'package:mada/widgets/header_widget.dart';
 import 'package:mada/widgets/textfield_input_widget.dart';
 
 import '../../localization/localization_helper.dart';
@@ -9,7 +11,7 @@ import '../../theme/app_theme.dart';
 class SelectStateScreen extends StatefulWidget {
   final String mainProcedureCode;
   final String subProcedureCode;
-  
+
   const SelectStateScreen({
     super.key,
     required this.mainProcedureCode,
@@ -40,72 +42,33 @@ class _SelectStateScreenState extends State<SelectStateScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isDarkMode = LocalizationHelper.isDarkMode(context);
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final isArabic = LocalizationHelper.isArabic(context);
     final appColors = AppColors();
 
     return Scaffold(
-      backgroundColor: isDarkMode ? appColors.getBackgroundColor(isDarkMode) : whiteColor,
+      backgroundColor:
+          isDarkMode ? appColors.getBackgroundColor(isDarkMode) : whiteColor,
       body: SafeArea(
         child: Column(
           children: [
             // Header
-            Container(
-              padding: const EdgeInsets.all(20),
-              child: Row(
-                children: [
-                  Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      color: grayColor.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Center(
-                      child: IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: Icon(
-                          Icons.arrow_back_ios,
-                          color: appColors.getIconColor(isDarkMode),
-                        ),
-                        padding: EdgeInsets.zero,
-                        constraints: const BoxConstraints(),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 20),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          LocalizationHelper.getString(context, 'select_state'),
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: appColors.getTextPrimaryColor(isDarkMode),
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          LocalizationHelper.getString(context, 'select_state_description'),
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: appColors.getTextSecondaryColor(isDarkMode),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+            HeaderWidget(
+              onNavigationTap: () {
+                Navigator.pop(context);
+              },
+              title: AppLocalizations.of(context)!.translate('select_state'),
+              subtitle: AppLocalizations.of(context)!.translate('select_state_description'),
+              buttonSize: 50,
+              iconSize: 40,
+              buttonColor: grayColor.withOpacity(0.1),
             ),
-
             // Search Bar
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: TextfieldInputWidget(
-                hintText: LocalizationHelper.getString(context, 'search_state_hint'),
+                hintText:
+                    AppLocalizations.of(context)!.translate('search_state_hint'),
                 controller: _searchController,
                 icon: Icons.search,
               ),
@@ -121,17 +84,21 @@ class _SelectStateScreenState extends State<SelectStateScreen> {
                 itemBuilder: (context, index) {
                   final state = states[index];
                   final isSelected = selectedState == state['code'];
-                  
+
                   return Container(
                     margin: const EdgeInsets.only(bottom: 12),
                     decoration: BoxDecoration(
-                      color: isSelected 
-                          ? appColors.getPrimaryColor(isDarkMode).withOpacity(0.1) 
+                      color: isSelected
+                          ? appColors
+                              .getPrimaryColor(isDarkMode)
+                              .withOpacity(0.1)
                           : appColors.getCardColor(isDarkMode),
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(
-                          color: appColors.getShimmerBaseColor(isDarkMode).withOpacity(0.1),
+                          color: appColors
+                              .getShimmerBaseColor(isDarkMode)
+                              .withOpacity(0.1),
                           blurRadius: 8,
                           offset: const Offset(0, 2),
                         ),
@@ -144,13 +111,13 @@ class _SelectStateScreenState extends State<SelectStateScreen> {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: isSelected 
-                                ? appColors.getPrimaryColor(isDarkMode) 
+                            color: isSelected
+                                ? appColors.getPrimaryColor(isDarkMode)
                                 : appColors.getBorderColor(isDarkMode),
                             width: 2,
                           ),
-                          color: isSelected 
-                              ? appColors.getPrimaryColor(isDarkMode) 
+                          color: isSelected
+                              ? appColors.getPrimaryColor(isDarkMode)
                               : withoutColor,
                         ),
                         child: isSelected
@@ -186,7 +153,7 @@ class _SelectStateScreenState extends State<SelectStateScreen> {
               margin: const EdgeInsets.only(bottom: 20),
               child: CustomButtonWidget(
                 backgroundColor: appColors.getPrimaryColor(isDarkMode),
-                label: LocalizationHelper.getString(context, 'next'),
+                label: AppLocalizations.of(context)!.translate('next'),
                 textColor: whiteColor,
                 onPressed: selectedState != null
                     ? () {
@@ -209,4 +176,4 @@ class _SelectStateScreenState extends State<SelectStateScreen> {
       ),
     );
   }
-} 
+}

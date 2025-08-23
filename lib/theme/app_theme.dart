@@ -44,7 +44,7 @@ const Color dividerColor = Color(0xFFE0E0E0);
 // Shadow Colors
 const Color shadowColor = Color(0x1A000000);
 // Dark Mode Colors
-const Color darkPrimaryColor = Color(0xFFce3357);
+const Color darkPrimaryColor = Color(0xFF16999A);
 const Color darkSecondaryColor = Color(0xFF98d6a7);
 const Color darkBackgroundColor = Color(0xFF121212);
 const Color darkSurfaceColor = Color(0xFF1E1E1E);

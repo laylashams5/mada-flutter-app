@@ -161,332 +161,327 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       backgroundColor: themeProvider.isDarkMode ? blackColor : whiteColor,
       extendBodyBehindAppBar: true,
-      body: Directionality(
-        textDirection: isRTL ? TextDirection.rtl : TextDirection.ltr,
-        child: GestureDetector(
-          onTap: () => FocusScope.of(context).unfocus(),
-          child: SingleChildScrollView(
-            child: SizedBox(
-              height: MediaQuery.of(context).size.height,
-              child: Column(
-                children: [
-                  Expanded(
-                    child: Center(
-                      child: SingleChildScrollView(
-                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            // Logo and Branding
-                            SvgPicture.asset(
-                              AppConstants.splashLogo,
-                              width: 90,
-                              height: 90,
-                            ),
-                            const SizedBox(height: 50),
+      body: GestureDetector(
+        onTap: () => FocusScope.of(context).unfocus(),
+        child: SingleChildScrollView(
+          child: SizedBox(
+            height: MediaQuery.of(context).size.height,
+            child: Column(
+              children: [
+                Expanded(
+                  child: Center(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          // Logo and Branding
+                          SvgPicture.asset(
+                            AppConstants.splashLogo,
+                            width: 90,
+                            height: 90,
+                          ),
+                          const SizedBox(height: 50),
 
-                            // Welcome Message with Emojis
-                            Container(
-                              width: inputWidth,
-                              child: Row(
-                                mainAxisAlignment: isRTL
-                                    ? MainAxisAlignment.start
-                                    : MainAxisAlignment.end,
-                                children: [
-                                  if (!isRTL) ...[
-                                    Text(
-                                      ' 👋👋 ',
-                                      style: TextStyle(fontSize: 24),
-                                    ),
-                                    Text(
-                                      ' ${AppLocalizations.of(context)!.translate('mada')} ',
-                                      style: TextStyle(
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.bold,
-                                        color: blackColor,
-                                        fontFamily: 'Cairo',
-                                      ),
-                                    ),
-                                  ],
-                                  Text(
-                                    AppLocalizations.of(context)!
-                                        .translate('welcome_to'),
-                                    style: TextStyle(
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.bold,
-                                      color: themeProvider.isDarkMode
-                                          ? whiteColor
-                                          : blackColor,
-                                      fontFamily: 'Cairo',
-                                    ),
-                                  ),
-                                  if (isRTL) ...[
-                                    Text(
-                                      ' ${AppLocalizations.of(context)!.translate('mada')} ',
-                                      style: TextStyle(
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.bold,
-                                        color: blackColor,
-                                        fontFamily: 'Cairo',
-                                      ),
-                                    ),
-                                    Text(
-                                      ' 👋👋 ',
-                                      style: TextStyle(fontSize: 24),
-                                    ),
-                                  ],
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            Container(
-                              width: inputWidth,
-                              child: Text(
-                                AppLocalizations.of(context)!
-                                    .translate('login_description'),
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: themeProvider.isDarkMode
-                                      ? grayColor
-                                      : blackColor,
-                                  fontFamily: 'Cairo',
-                                  fontWeight: FontWeight.w400,
-                                ),
-                                textAlign:
-                                    isRTL ? TextAlign.right : TextAlign.left,
-                              ),
-                            ),
-                            const SizedBox(height: 32),
-
-                            // Input Fields
-                            SizedBox(
-                              width: inputWidth,
-                              child: Column(
-                                crossAxisAlignment: isRTL
-                                    ? CrossAxisAlignment.start
-                                    : CrossAxisAlignment.end,
-                                children: [
-                                  Text(
-                                    AppLocalizations.of(context)!
-                                        .translate('email_phone'),
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      color: themeProvider.isDarkMode
-                                          ? whiteColor
-                                          : blackColor,
-                                      fontFamily: 'Cairo',
-                                    ),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  TextfieldInputWidget(
-                                    hintText: AppLocalizations.of(context)!
-                                        .translate('enter_email_phone'),
-                                    controller: _emailController,
-                                    isPasswordField: false,
-                                    keyboardType: TextInputType.emailAddress,
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            SizedBox(
-                              width: inputWidth,
-                              child: Column(
-                                crossAxisAlignment: isRTL
-                                    ? CrossAxisAlignment.start
-                                    : CrossAxisAlignment.end,
-                                children: [
-                                  Text(
-                                    AppLocalizations.of(context)!
-                                        .translate('password'),
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      color: themeProvider.isDarkMode
-                                          ? whiteColor
-                                          : blackColor,
-                                      fontFamily: 'Cairo',
-                                    ),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  TextfieldInputWidget(
-                                    hintText: '........',
-                                    controller: _passwordController,
-                                    isPasswordField: true,
-                                    obscureText: !_isPasswordVisible,
-                                    toggleVisibility: () {
-                                      setState(() {
-                                        _isPasswordVisible =
-                                            !_isPasswordVisible;
-                                      });
-                                    },
-                                    keyboardType: TextInputType.visiblePassword,
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 20),
-
-                            // Remember Me and Forgot Password
-                            Container(
-                                width: inputWidth,
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Checkbox(
-                                          value: _rememberMe,
-                                          activeColor: primaryColor,
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(4),
-                                          ),
-                                          side: BorderSide(color: grayColor),
-                                          onChanged: (bool? newValue) {
-                                            setState(() {
-                                              _rememberMe = newValue ?? false;
-                                            });
-                                          },
-                                        ),
-                                        Text(
-                                          AppLocalizations.of(context)!
-                                              .translate('remember_me'),
-                                          style: TextStyle(
-                                            fontSize: 14,
-                                            color: themeProvider.isDarkMode
-                                                ? grayColor
-                                                : blackColor,
-                                            fontFamily: 'Cairo',
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    GestureDetector(
-                                      onTap: () {
-                                        Navigator.of(context).push(
-                                          SlideRoute(
-                                            screen: ForgotPasswordScreen(),
-                                            duration: const Duration(
-                                                milliseconds: 500),
-                                          ),
-                                        );
-                                      },
-                                      child: Text(
-                                        AppLocalizations.of(context)!
-                                            .translate('forgot_password'),
-                                        style: TextStyle(
-                                          fontSize: 14,
-                                          fontFamily: 'Cairo',
-                                          color: primaryColor,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                )),
-                            const SizedBox(height: 32),
-
-                            // Login Button
-                            SizedBox(
-                              width: inputWidth,
-                              child: CustomButtonWidget(
-                                label: AppLocalizations.of(context)!
-                                    .translate('login'),
-                                onPressed: () {
-                                  login();
-                                  Navigator.pushNamedAndRemoveUntil(
-                                      context, '/home', (route) => false);
-                                },
-                                textColor: whiteColor,
-                                backgroundColor: primaryColor,
-                              ),
-                            ),
-                            const SizedBox(height: 24),
-
-                            // Create Account Link
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
+                          // Welcome Message with Emojis
+                          Container(
+                            width: inputWidth,
+                            child: Row(
+                              // mainAxisAlignment:
+                              //     LocalizationHelper.getMainAxisAlignment(
+                              //         context),
                               children: [
+                                // if (!isRTL) ...[
+                                //   Text(
+                                //     ' 👋👋 ',
+                                //     style: TextStyle(fontSize: 24),
+                                //   ),
+                                //   Text(
+                                //     ' ${AppLocalizations.of(context)!.translate('mada')} ',
+                                //     style: TextStyle(
+                                //       fontSize: 20,
+                                //       fontWeight: FontWeight.bold,
+                                //       color: themeProvider.isDarkMode
+                                //           ? whiteColor
+                                //           : blackColor,
+                                //       fontFamily: 'Cairo',
+                                //     ),
+                                //   ),
+                                // ],
                                 Text(
                                   AppLocalizations.of(context)!
-                                      .translate('new_member'),
+                                      .translate('welcome_to'),
                                   style: TextStyle(
-                                    fontSize: 14,
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.bold,
                                     color: themeProvider.isDarkMode
-                                        ? grayColor
+                                        ? whiteColor
                                         : blackColor,
                                     fontFamily: 'Cairo',
                                   ),
                                 ),
-                                GestureDetector(
-                                  onTap: () {
-                                    Navigator.of(context).push(
-                                      SlideRoute(
-                                        screen: RegisterScreen(),
-                                        duration:
-                                            const Duration(milliseconds: 500),
-                                      ),
-                                    );
-                                  },
-                                  child: Text(
-                                    ' ${AppLocalizations.of(context)!.translate('create_account_now')}',
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      fontFamily: 'Cairo',
-                                      color: primaryColor,
-                                      fontWeight: FontWeight.w600,
-                                    ),
+                                // if (isRTL) ...[
+                                Text(
+                                  ' ${AppLocalizations.of(context)!.translate('mada')} ',
+                                  style: TextStyle(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.bold,
+                                    color: themeProvider.isDarkMode
+                                        ? whiteColor
+                                        : blackColor,
+                                    fontFamily: 'Cairo',
                                   ),
+                                ),
+                                Text(
+                                  ' 👋👋 ',
+                                  style: TextStyle(fontSize: 24),
+                                ),
+                                // ],
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Container(
+                            width: inputWidth,
+                            child: Text(
+                              AppLocalizations.of(context)!
+                                  .translate('login_description'),
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: themeProvider.isDarkMode
+                                    ? grayColor
+                                    : blackColor,
+                                fontFamily: 'Cairo',
+                                fontWeight: FontWeight.w400,
+                              ),
+                              // textAlign: LocalizationHelper.getTextAlign(context),
+                            ),
+                          ),
+                          const SizedBox(height: 32),
+
+                          // Input Fields
+                          SizedBox(
+                            width: inputWidth,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  AppLocalizations.of(context)!
+                                      .translate('email_phone'),
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: themeProvider.isDarkMode
+                                        ? whiteColor
+                                        : blackColor,
+                                    fontFamily: 'Cairo',
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                TextfieldInputWidget(
+                                  hintText: AppLocalizations.of(context)!
+                                      .translate('enter_email_phone'),
+                                  controller: _emailController,
+                                  isPasswordField: false,
+                                  keyboardType: TextInputType.emailAddress,
                                 ),
                               ],
                             ),
+                          ),
+                          const SizedBox(height: 12),
+                          SizedBox(
+                            width: inputWidth,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  AppLocalizations.of(context)!
+                                      .translate('password'),
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: themeProvider.isDarkMode
+                                        ? whiteColor
+                                        : blackColor,
+                                    fontFamily: 'Cairo',
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                TextfieldInputWidget(
+                                  hintText: '........',
+                                  controller: _passwordController,
+                                  isPasswordField: true,
+                                  obscureText: !_isPasswordVisible,
+                                  toggleVisibility: () {
+                                    setState(() {
+                                      _isPasswordVisible = !_isPasswordVisible;
+                                    });
+                                  },
+                                  keyboardType: TextInputType.visiblePassword,
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 20),
 
-                            const SizedBox(height: 24),
+                          // Remember Me and Forgot Password
+                          Container(
+                              width: inputWidth,
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Checkbox(
+                                        value: _rememberMe,
+                                        activeColor: primaryColor,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(4),
+                                        ),
+                                        side: BorderSide(color: grayColor),
+                                        onChanged: (bool? newValue) {
+                                          setState(() {
+                                            _rememberMe = newValue ?? false;
+                                          });
+                                        },
+                                      ),
+                                      Text(
+                                        AppLocalizations.of(context)!
+                                            .translate('remember_me'),
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          color: themeProvider.isDarkMode
+                                              ? grayColor
+                                              : blackColor,
+                                          fontFamily: 'Cairo',
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  GestureDetector(
+                                    onTap: () {
+                                      Navigator.of(context).push(
+                                        SlideRoute(
+                                          screen: ForgotPasswordScreen(),
+                                          duration:
+                                              const Duration(milliseconds: 500),
+                                        ),
+                                      );
+                                    },
+                                    child: Text(
+                                      AppLocalizations.of(context)!
+                                          .translate('forgot_password'),
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        fontFamily: 'Cairo',
+                                        color: primaryColor,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              )),
+                          const SizedBox(height: 32),
 
-                            // Or Divider
-                            // SizedBox(width: inputWidth, child: OrDividerWidget()),
-                            // const SizedBox(height: 24),
+                          // Login Button
+                          SizedBox(
+                            width: inputWidth,
+                            child: CustomButtonWidget(
+                              label: AppLocalizations.of(context)!
+                                  .translate('login'),
+                              onPressed: () {
+                                login();
+                                Navigator.pushNamedAndRemoveUntil(
+                                    context, '/home', (route) => false);
+                              },
+                              textColor: whiteColor,
+                              backgroundColor: primaryColor,
+                            ),
+                          ),
+                          const SizedBox(height: 24),
 
-                            // // Social Login Buttons
-                            // SizedBox(
-                            //   width: inputWidth,
-                            //   child: Row(
-                            //     mainAxisAlignment: MainAxisAlignment.center,
-                            //     children: [
-                            //       _buildSocialButton(
-                            //         AppConstants.google,
-                            //         () => signInWithGoogle(),
-                            //         redColor,
-                            //         AppLocalizations.of(context)!
-                            //             .translate('google'),
-                            //       ),
-                            //       _buildSocialButton(
-                            //         AppConstants.apple,
-                            //         () {},
-                            //         blackColor,
-                            //         AppLocalizations.of(context)!
-                            //             .translate('apple'),
-                            //       ),
-                            //       _buildSocialButton(
-                            //         AppConstants.facebook,
-                            //         () => signInWithFacebook(),
-                            //         blueColor,
-                            //         AppLocalizations.of(context)!
-                            //             .translate('facebook'),
-                            //       ),
-                            //     ],
-                            //   ),
-                            // ),
+                          // Create Account Link
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                AppLocalizations.of(context)!
+                                    .translate('new_member'),
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: themeProvider.isDarkMode
+                                      ? grayColor
+                                      : blackColor,
+                                  fontFamily: 'Cairo',
+                                ),
+                              ),
+                              GestureDetector(
+                                onTap: () {
+                                  Navigator.of(context).push(
+                                    SlideRoute(
+                                      screen: RegisterScreen(),
+                                      duration:
+                                          const Duration(milliseconds: 500),
+                                    ),
+                                  );
+                                },
+                                child: Text(
+                                  ' ${AppLocalizations.of(context)!.translate('create_account_now')}',
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontFamily: 'Cairo',
+                                    color: primaryColor,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
 
-                            const SizedBox(height: 32),
-                          ],
-                        ),
+                          const SizedBox(height: 24),
+
+                          // Or Divider
+                          // SizedBox(width: inputWidth, child: OrDividerWidget()),
+                          // const SizedBox(height: 24),
+
+                          // // Social Login Buttons
+                          // SizedBox(
+                          //   width: inputWidth,
+                          //   child: Row(
+                          //     mainAxisAlignment: MainAxisAlignment.center,
+                          //     children: [
+                          //       _buildSocialButton(
+                          //         AppConstants.google,
+                          //         () => signInWithGoogle(),
+                          //         redColor,
+                          //         AppLocalizations.of(context)!
+                          //             .translate('google'),
+                          //       ),
+                          //       _buildSocialButton(
+                          //         AppConstants.apple,
+                          //         () {},
+                          //         blackColor,
+                          //         AppLocalizations.of(context)!
+                          //             .translate('apple'),
+                          //       ),
+                          //       _buildSocialButton(
+                          //         AppConstants.facebook,
+                          //         () => signInWithFacebook(),
+                          //         blueColor,
+                          //         AppLocalizations.of(context)!
+                          //             .translate('facebook'),
+                          //       ),
+                          //     ],
+                          //   ),
+                          // ),
+
+                          const SizedBox(height: 32),
+                        ],
                       ),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),

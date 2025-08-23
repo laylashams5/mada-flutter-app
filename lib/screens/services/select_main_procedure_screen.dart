@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:mada/localization/app_localizations.dart';
 import 'package:mada/screens/services/select_sub_procedure_screen.dart';
 import 'package:mada/widgets/custom_button_widget.dart';
+import 'package:mada/widgets/header_widget.dart';
 import 'package:mada/widgets/textfield_input_widget.dart';
 
 import '../../localization/localization_helper.dart';
@@ -32,7 +34,7 @@ class _SelectMainProcedureScreenState extends State<SelectMainProcedureScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isDarkMode = LocalizationHelper.isDarkMode(context);
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final isArabic = LocalizationHelper.isArabic(context);
     final appColors = AppColors();
 
@@ -43,67 +45,23 @@ class _SelectMainProcedureScreenState extends State<SelectMainProcedureScreen> {
         child: Column(
           children: [
             // Header
-            Container(
-              padding: const EdgeInsets.all(20),
-              child: Row(
-                children: [
-                  Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      color: grayColor.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Center(
-                      child: IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: Icon(
-                          Icons.arrow_back_ios,
-                          color: appColors.getIconColor(isDarkMode),
-                        ),
-                        padding: EdgeInsets.zero,
-                        constraints: const BoxConstraints(),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 20),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          LocalizationHelper.getString(
-                              context, 'select_main_procedure'),
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: appColors.getTextPrimaryColor(isDarkMode),
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          LocalizationHelper.getString(
-                              context, 'select_main_procedure_description'),
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: appColors.getTextSecondaryColor(isDarkMode),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+            HeaderWidget(
+              onNavigationTap: () {
+                Navigator.pop(context);
+              },
+                title: AppLocalizations.of(context)!.translate('select_main_procedure'),
+              subtitle: AppLocalizations.of(context)!.translate('select_main_procedure_description'),
+              buttonSize: 50,
+              iconSize: 40,
+              buttonColor: grayColor.withOpacity(0.1),
             ),
-
             const SizedBox(height: 20),
 
             // Search Bar
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: TextfieldInputWidget(
-                hintText: LocalizationHelper.getString(
-                    context, 'search_procedure_hint'),
+                hintText:  AppLocalizations.of(context)!.translate('search_procedure_hint'),
                 controller: _searchController,
                 icon: Icons.search,
               ),
@@ -185,7 +143,7 @@ class _SelectMainProcedureScreenState extends State<SelectMainProcedureScreen> {
               margin: const EdgeInsets.only(bottom: 20),
               child: CustomButtonWidget(
                 backgroundColor: appColors.getPrimaryColor(isDarkMode),
-                label: LocalizationHelper.getString(context, 'next'),
+                label: AppLocalizations.of(context)!.translate('next'),
                 textColor: whiteColor,
                 onPressed: selectedProcedure != null
                     ? () {

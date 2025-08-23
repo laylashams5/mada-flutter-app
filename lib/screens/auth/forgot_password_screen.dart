@@ -178,7 +178,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                               SizedBox(
                                 width: inputWidth,
                                 child: Column(
-                                  crossAxisAlignment: isRTL ? CrossAxisAlignment.start : CrossAxisAlignment.end,
+                                  crossAxisAlignment:CrossAxisAlignment.start,
                                   children: [
                                     Text(
                                       AppLocalizations.of(context)!

@@ -206,215 +206,214 @@ class _VerificationScreenState extends State<VerificationScreen> {
     return Scaffold(
       backgroundColor: themeProvider.isDarkMode ? blackColor : whiteColor,
       extendBodyBehindAppBar: true,
-      body: Directionality(
-        textDirection: isRTL ? TextDirection.rtl : TextDirection.ltr,
-        child: GestureDetector(
-          onTap: () => FocusScope.of(context).unfocus(),
-          child: SingleChildScrollView(
-            child: SizedBox(
-              height: MediaQuery.of(context).size.height,
-              child: Column(
-                children: [
-                  Expanded(
-                    child: Center(
-                      child: SingleChildScrollView(
-                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                        child: Form(
-                          key: _formKey,
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              // Logo and Branding
-                              SvgPicture.asset(
-                                AppConstants.splashLogo,
-                                width: 90,
-                                height: 90,
-                              ),
-                              const SizedBox(height: 40),
+      body: GestureDetector(
+        onTap: () => FocusScope.of(context).unfocus(),
+        child: SingleChildScrollView(
+          child: SizedBox(
+            height: MediaQuery.of(context).size.height,
+            child: Column(
+              children: [
+                Expanded(
+                  child: Center(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      child: Form(
+                        key: _formKey,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            // Logo and Branding
+                            SvgPicture.asset(
+                              AppConstants.splashLogo,
+                              width: 90,
+                              height: 90,
+                            ),
+                            const SizedBox(height: 40),
 
-                              // Account Confirmation Title
-                              Container(
-                                width: inputWidth,
-                                child: Text(
-                                  widget.verificationType == 'register'
-                                      ? AppLocalizations.of(context)!
-                                          .translate('account_confirmation')
-                                      : AppLocalizations.of(context)!
-                                          .translate('confirm_reset_code'),
-                                  style: TextStyle(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.bold,
-                                    color: themeProvider.isDarkMode
-                                        ? whiteColor
-                                        : blackColor,
-                                    fontFamily: 'Cairo',
-                                  ),
-                                  textAlign: isRTL ? TextAlign.right : TextAlign.left,
+                            // Account Confirmation Title
+                            Container(
+                              width: inputWidth,
+                              child: Text(
+                                widget.verificationType == 'register'
+                                    ? AppLocalizations.of(context)!
+                                        .translate('account_confirmation')
+                                    : AppLocalizations.of(context)!
+                                        .translate('confirm_reset_code'),
+                                style: TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.bold,
+                                  color: themeProvider.isDarkMode
+                                      ? whiteColor
+                                      : blackColor,
+                                  fontFamily: 'Cairo',
                                 ),
                               ),
-                              const SizedBox(height: 16),
+                            ),
+                            const SizedBox(height: 16),
 
-                              // Email Information
-                              Container(
-                                width: inputWidth,
-                                child: Column(
-                                  crossAxisAlignment: isRTL ? CrossAxisAlignment.start : CrossAxisAlignment.end,
-                                  children: [
-                                    Text(
-                                      AppLocalizations.of(context)!
-                                          .translate('verification_sent'),
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        color: themeProvider.isDarkMode
-                                            ? grayColor
-                                            : blackColor,
-                                        fontFamily: 'Cairo',
-                                        fontWeight: FontWeight.w400,
-                                      ),
+                            // Email Information
+                            Container(
+                              width: inputWidth,
+                              child: Column(
+                                crossAxisAlignment:CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    AppLocalizations.of(context)!
+                                        .translate('verification_sent'),
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      color: themeProvider.isDarkMode
+                                          ? grayColor
+                                          : blackColor,
+                                      fontFamily: 'Cairo',
+                                      fontWeight: FontWeight.w400,
                                     ),
-                                    const SizedBox(height: 8),
-                                    Text(
-                                      _getMaskedEmail(),
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        color: themeProvider.isDarkMode
-                                            ? grayColor
-                                            : blackColor,
-                                        fontFamily: 'Cairo',
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                      textAlign: isRTL ? TextAlign.right : TextAlign.left,
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    _getMaskedEmail(),
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      color: themeProvider.isDarkMode
+                                          ? grayColor
+                                          : blackColor,
+                                      fontFamily: 'Cairo',
+                                      fontWeight: FontWeight.w500,
                                     ),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(height: 32),
-
-                              // OTP Input Instructions
-                              Container(
-                                width: inputWidth,
-                                child: Text(
-                                  AppLocalizations.of(context)!
-                                      .translate('enter_6_digit_code'),
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: themeProvider.isDarkMode
-                                        ? grayColor
-                                        : blackColor,
-                                    fontFamily: 'Cairo',
-                                    fontWeight: FontWeight.w400,
+                                    textAlign: isRTL
+                                        ? TextAlign.right
+                                        : TextAlign.left,
                                   ),
-                                  textAlign: isRTL ? TextAlign.right : TextAlign.left,
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 32),
+
+                            // OTP Input Instructions
+                            Container(
+                              width: inputWidth,
+                              child: Text(
+                                AppLocalizations.of(context)!
+                                    .translate('enter_6_digit_code'),
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: themeProvider.isDarkMode
+                                      ? grayColor
+                                      : blackColor,
+                                  fontFamily: 'Cairo',
+                                  fontWeight: FontWeight.w400,
+                                ),
+                                textAlign:
+                                    isRTL ? TextAlign.right : TextAlign.left,
+                              ),
+                            ),
+                            const SizedBox(height: 24),
+
+                            // OTP Input Fields
+                            Container(
+                              width: inputWidth,
+                              child: PinCodeTextField(
+                                appContext: context,
+                                length: 6,
+                                controller: _otpController,
+                                onChanged: (value) {},
+                                onCompleted: (value) {
+                                  _verifyCode();
+                                },
+                                pinTheme: PinTheme(
+                                  shape: PinCodeFieldShape.box,
+                                  borderRadius: BorderRadius.circular(8),
+                                  fieldHeight: 50,
+                                  fieldWidth: 50,
+                                  activeFillColor: themeProvider.isDarkMode
+                                      ? darkBackgroundColor
+                                      : whiteColor,
+                                  activeColor: primaryColor,
+                                  selectedColor: primaryColor,
+                                  inactiveColor: grayColor.withOpacity(0.3),
+                                  selectedFillColor: themeProvider.isDarkMode
+                                      ? darkBackgroundColor
+                                      : whiteColor,
+                                  inactiveFillColor: themeProvider.isDarkMode
+                                      ? darkBackgroundColor
+                                      : whiteColor,
+                                ),
+                                keyboardType: TextInputType.number,
+                                enableActiveFill: true,
+                                animationType: AnimationType.fade,
+                                textStyle: TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.bold,
+                                  color: themeProvider.isDarkMode
+                                      ? whiteColor
+                                      : blackColor,
+                                  fontFamily: 'Cairo',
                                 ),
                               ),
-                              const SizedBox(height: 24),
+                            ),
+                            const SizedBox(height: 32),
 
-                              // OTP Input Fields
-                              Container(
-                                width: inputWidth,
-                                child: PinCodeTextField(
-                                  appContext: context,
-                                  length: 6,
-                                  controller: _otpController,
-                                  onChanged: (value) {},
-                                  onCompleted: (value) {
-                                    _verifyCode();
-                                  },
-                                  pinTheme: PinTheme(
-                                    shape: PinCodeFieldShape.box,
-                                    borderRadius: BorderRadius.circular(8),
-                                    fieldHeight: 50,
-                                    fieldWidth: 50,
-                                    activeFillColor: themeProvider.isDarkMode
-                                        ? darkBackgroundColor
-                                        : whiteColor,
-                                    activeColor: primaryColor,
-                                    selectedColor: primaryColor,
-                                    inactiveColor: grayColor.withOpacity(0.3),
-                                    selectedFillColor: themeProvider.isDarkMode
-                                        ? darkBackgroundColor
-                                        : whiteColor,
-                                    inactiveFillColor: themeProvider.isDarkMode
-                                        ? darkBackgroundColor
-                                        : whiteColor,
+                            // Confirm Code Button
+                            SizedBox(
+                              width: inputWidth,
+                              child: CustomButtonWidget(
+                                label: AppLocalizations.of(context)!
+                                    .translate('confirm_code'),
+                                onPressed: _isLoading ? null : _verifyCode,
+                                textColor: whiteColor,
+                                backgroundColor: primaryColor,
+                              ),
+                            ),
+                            const SizedBox(height: 24),
+
+                            // Resend Code Section
+                            Container(
+                              width: inputWidth,
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    AppLocalizations.of(context)!
+                                        .translate('didnt_receive_code'),
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      color: themeProvider.isDarkMode
+                                          ? grayColor
+                                          : blackColor,
+                                      fontFamily: 'Cairo',
+                                    ),
                                   ),
-                                  keyboardType: TextInputType.number,
-                                  enableActiveFill: true,
-                                  animationType: AnimationType.fade,
-                                  textStyle: TextStyle(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.bold,
-                                    color: themeProvider.isDarkMode
-                                        ? whiteColor
-                                        : blackColor,
-                                    fontFamily: 'Cairo',
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 32),
-
-                              // Confirm Code Button
-                              SizedBox(
-                                width: inputWidth,
-                                child: CustomButtonWidget(
-                                  label: AppLocalizations.of(context)!
-                                      .translate('confirm_code'),
-                                  onPressed: _isLoading ? null : _verifyCode,
-                                  textColor: whiteColor,
-                                  backgroundColor: primaryColor,
-                                ),
-                              ),
-                              const SizedBox(height: 24),
-
-                              // Resend Code Section
-                              Container(
-                                width: inputWidth,
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      AppLocalizations.of(context)!
-                                          .translate('didnt_receive_code'),
+                                  const SizedBox(width: 8),
+                                  GestureDetector(
+                                    onTap: _canResend && !_isResendLoading
+                                        ? _resendCode
+                                        : null,
+                                    child: Text(
+                                      _canResend
+                                          ? AppLocalizations.of(context)!
+                                              .translate('resend')
+                                          : '${AppLocalizations.of(context)!.translate('resend')} (${_resendCountdown}s)',
                                       style: TextStyle(
                                         fontSize: 14,
-                                        color: themeProvider.isDarkMode
-                                            ? grayColor
-                                            : blackColor,
                                         fontFamily: 'Cairo',
+                                        color: _canResend
+                                            ? primaryColor
+                                            : grayColor,
+                                        fontWeight: FontWeight.w600,
                                       ),
                                     ),
-                                    const SizedBox(width: 8),
-                                    GestureDetector(
-                                      onTap: _canResend && !_isResendLoading
-                                          ? _resendCode
-                                          : null,
-                                      child: Text(
-                                        _canResend
-                                            ? AppLocalizations.of(context)!
-                                                .translate('resend')
-                                            : '${AppLocalizations.of(context)!.translate('resend')} (${_resendCountdown}s)',
-                                        style: TextStyle(
-                                          fontSize: 14,
-                                          fontFamily: 'Cairo',
-                                          color: _canResend
-                                              ? primaryColor
-                                              : grayColor,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                                  ),
+                                ],
                               ),
-                              const SizedBox(height: 32),
-                            ],
-                          ),
+                            ),
+                            const SizedBox(height: 32),
+                          ],
                         ),
                       ),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),

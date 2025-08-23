@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:mada/localization/app_localizations.dart';
 
 import '../../localization/localization_helper.dart';
 import '../../theme/app_theme.dart';
@@ -23,7 +24,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isDarkMode = LocalizationHelper.isDarkMode(context);
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final isArabic = LocalizationHelper.isArabic(context);
     final appColors = AppColors();
 
@@ -67,7 +68,6 @@ class _HomeScreenState extends State<HomeScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       child: Row(
-        textDirection: LocalizationHelper.getTextDirection(context),
         children: [
           Container(
             decoration: BoxDecoration(
@@ -90,11 +90,10 @@ class _HomeScreenState extends State<HomeScreen> {
           // Profile info in the middle
           Expanded(
             child: Column(
-              crossAxisAlignment:
-                  LocalizationHelper.getCrossAxisAlignment(context),
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  LocalizationHelper.getString(context, 'welcome'),
+                  AppLocalizations.of(context)!.translate('welcome'),
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
@@ -210,7 +209,7 @@ class _HomeScreenState extends State<HomeScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),
             child: Text(
-              LocalizationHelper.getString(context, labelKey),
+              AppLocalizations.of(context)!.translate(labelKey),
               style: TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.w500,

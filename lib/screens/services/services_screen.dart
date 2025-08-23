@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:mada/localization/app_localizations.dart';
 import 'package:mada/widgets/custom_button_widget.dart';
 
 import '../../localization/localization_helper.dart';
@@ -13,33 +14,33 @@ class ServicesScreen extends StatelessWidget {
     final services = [
       {
         'icon': 'assets/imgs/ser-more.svg',
-        'title': LocalizationHelper.getString(context, 'driving_license'),
-        'duration': LocalizationHelper.getString(context, 'working_days'),
+        'title': AppLocalizations.of(context)!.translate('driving_license'),
+        'duration': AppLocalizations.of(context)!.translate('working_days'),
       },
       {
         'icon': 'assets/imgs/ser-more.svg',
-        'title': LocalizationHelper.getString(context, 'passport_issuance'),
-        'duration': LocalizationHelper.getString(context, 'working_days'),
+        'title': AppLocalizations.of(context)!.translate('passport_issuance'),
+        'duration': AppLocalizations.of(context)!.translate('working_days'),
       },
       {
         'icon': 'assets/imgs/ser-more.svg',
-        'title': LocalizationHelper.getString(context, 'national_id_card'),
-        'duration': LocalizationHelper.getString(context, 'working_days'),
+        'title': AppLocalizations.of(context)!.translate('national_id_card'),
+        'duration': AppLocalizations.of(context)!.translate('working_days'),
       },
       {
         'icon': 'assets/imgs/ser-more.svg',
-        'title': LocalizationHelper.getString(context, 'building_licenses'),
-        'duration': LocalizationHelper.getString(context, 'working_days'),
+        'title': AppLocalizations.of(context)!.translate('building_licenses'),
+        'duration': AppLocalizations.of(context)!.translate('working_days'),
       },
       {
         'icon': 'assets/imgs/ser-more.svg',
-        'title': LocalizationHelper.getString(context, 'land_services'),
-        'duration': LocalizationHelper.getString(context, 'working_days'),
+        'title': AppLocalizations.of(context)!.translate('land_services'),
+        'duration': AppLocalizations.of(context)!.translate('working_days'),
       },
       {
         'icon': 'assets/imgs/ser-more.svg',
-        'title': LocalizationHelper.getString(context, 'payment'),
-        'duration': LocalizationHelper.getString(context, 'working_days'),
+        'title': AppLocalizations.of(context)!.translate('payment'),
+        'duration': AppLocalizations.of(context)!.translate('working_days'),
       },
     ];
     return services[index % services.length];
@@ -49,30 +50,30 @@ class ServicesScreen extends StatelessWidget {
     return [
       {
         'icon': 'assets/imgs/order1.svg',
-        'title': LocalizationHelper.getString(context, 'national_id_card'),
-        'subtitle': LocalizationHelper.getString(context, 'id_issuance_renewal'),
-        'status': LocalizationHelper.getString(context, 'completed'),
+        'title':  AppLocalizations.of(context)!.translate('national_id_card'),
+        'subtitle': AppLocalizations.of(context)!.translate('id_issuance_renewal'),
+        'status': AppLocalizations.of(context)!.translate('completed'),
         'statusColor': Colors.green,
       },
       {
         'icon': 'assets/imgs/order2.svg',
-        'title': LocalizationHelper.getString(context, 'passport_issuance'),
-        'subtitle': LocalizationHelper.getString(context, 'new_passport_request'),
-        'status': LocalizationHelper.getString(context, 'in_progress'),
+        'title': AppLocalizations.of(context)!.translate('passport_issuance'),
+        'subtitle': AppLocalizations.of(context)!.translate('new_passport_request'),
+        'status': AppLocalizations.of(context)!.translate('in_progress'),
         'statusColor': Colors.orange,
       },
       {
         'icon': 'assets/imgs/ser.svg',
-        'title': LocalizationHelper.getString(context, 'land_service_request'),
-        'subtitle': LocalizationHelper.getString(context, 'land_inquiry'),
-        'status': LocalizationHelper.getString(context, 'pending'),
+        'title': AppLocalizations.of(context)!.translate('land_service_request'),
+        'subtitle': AppLocalizations.of(context)!.translate('land_inquiry'),
+        'status': AppLocalizations.of(context)!.translate('pending'),
         'statusColor': Colors.blue,
       },
       {
         'icon': 'assets/imgs/lis.svg',
-        'title': LocalizationHelper.getString(context, 'license_renewal'),
-        'subtitle': LocalizationHelper.getString(context, 'commercial_license'),
-        'status': LocalizationHelper.getString(context, 'completed'),
+        'title': AppLocalizations.of(context)!.translate('license_renewal'),
+        'subtitle': AppLocalizations.of(context)!.translate('commercial_license'),
+        'status': AppLocalizations.of(context)!.translate('completed'),
         'statusColor': Colors.green,
       },
     ];
@@ -258,7 +259,6 @@ class ServicesScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.only(top: 8, bottom: 8),
       child: Row(
-        textDirection: LocalizationHelper.getTextDirection(context),
         children: [
           // Profile picture
           CircleAvatar(
@@ -276,11 +276,10 @@ class ServicesScreen extends StatelessWidget {
           const SizedBox(width: 12),
           // Profile info
           Column(
-            crossAxisAlignment:
-                LocalizationHelper.getCrossAxisAlignment(context),
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                LocalizationHelper.getString(context, 'welcome'),
+                AppLocalizations.of(context)!.translate('welcome'),
                 style: TextStyle(
                   fontSize: 14,
                   color: appColors.getTextSecondaryColor(isDarkMode),
@@ -289,8 +288,7 @@ class ServicesScreen extends StatelessWidget {
               ),
               const SizedBox(height: 2),
               Text(
-                LocalizationHelper.getString(
-                    context, 'engineer_architect_specialist'),
+                AppLocalizations.of(context)!.translate('engineer_architect_specialist'),
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
@@ -305,17 +303,20 @@ class ServicesScreen extends StatelessWidget {
           // Notification bell
           SvgPicture.asset(
             'assets/imgs/notifications.svg',
-            height: 45,
+            height: 40,
             color: appColors.getIconColor(isDarkMode),
           ),
 
           const SizedBox(width: 16),
           // Back button (double arrow)
-
-          SvgPicture.asset(
-            'assets/imgs/back.svg',
-            height: 50,
-            color: appColors.getIconColor(isDarkMode),
+          Transform(
+            alignment: Alignment.center,
+            transform: Matrix4.rotationY(isArabic ? 0 : 3.14159), // Flip horizontally for English
+            child: SvgPicture.asset(
+              'assets/imgs/back.svg',
+              height: 40,
+              color: appColors.getIconColor(isDarkMode),
+            ),
           ),
         ],
       ),
@@ -324,17 +325,17 @@ class ServicesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDarkMode = LocalizationHelper.isDarkMode(context);
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final isArabic = LocalizationHelper.isArabic(context);
     final appColors = AppColors();
 
     return Container(
-      color: whiteColor,
+      color: isDarkMode ? blackColor : whiteColor,
       margin: const EdgeInsets.symmetric(horizontal: 16),
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
-          crossAxisAlignment: LocalizationHelper.getCrossAxisAlignment(context),
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Profile Header
             _buildProfileHeader(context, isDarkMode, isArabic, appColors),
@@ -344,8 +345,7 @@ class ServicesScreen extends StatelessWidget {
             SizedBox(
               height: 55,
               child: CustomButtonWidget(
-                label: LocalizationHelper.getString(
-                    context, 'add_consultation_request'),
+                label: AppLocalizations.of(context)!.translate('add_consultation_request'),
                 onPressed: () {
                   Navigator.push(
                     context,
@@ -363,13 +363,12 @@ class ServicesScreen extends StatelessWidget {
 
             // Most Requested Services Section
             Text(
-              LocalizationHelper.getString(context, 'most_requested_services'),
+              AppLocalizations.of(context)!.translate('most_requested_services'),
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
                 color: appColors.getTextPrimaryColor(isDarkMode),
               ),
-              textAlign: LocalizationHelper.getTextAlign(context),
             ),
 
             const SizedBox(height: 20),
@@ -401,13 +400,12 @@ class ServicesScreen extends StatelessWidget {
 
             // Current Orders Section
             Text(
-              LocalizationHelper.getString(context, 'current_orders'),
+              AppLocalizations.of(context)!.translate('current_orders'),
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
                 color: appColors.getTextPrimaryColor(isDarkMode),
               ),
-              textAlign: LocalizationHelper.getTextAlign(context),
             ),
 
             const SizedBox(height: 20),
