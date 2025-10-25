@@ -9,6 +9,7 @@ import 'package:mada/screens/auth/reset_password_screen.dart';
 import 'package:mada/screens/home/home_screen.dart';
 import 'package:mada/screens/home/navbar_screen.dart';
 import 'package:mada/screens/intro/splash_screen.dart';
+import 'package:mada/screens/intro/welcome_screen.dart';
 import 'package:mada/theme/theme_provider.dart';
 import 'package:mada/widgets/connectivity_alert_widget.dart';
 import 'package:provider/provider.dart';
@@ -60,6 +61,7 @@ class MyApp extends StatelessWidget {
       ),
       builder: DevicePreview.appBuilder,
       routes: {
+        '/welcome': (context) => WelcomeScreen(),
         '/login': (context) => LoginScreen(),
         '/edit-profile': (context) => EditProfileScreen(),
         '/reset-password': (context) => ResetPasswordScreen(

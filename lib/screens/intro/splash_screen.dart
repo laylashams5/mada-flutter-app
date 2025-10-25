@@ -4,7 +4,7 @@ import 'package:mada/helpers/app_constants.dart';
 import 'package:mada/helpers/shared_preferences.dart';
 import 'package:mada/localization/app_localizations.dart';
 import 'package:mada/localization/localization_provider.dart';
-import 'package:mada/screens/auth/login_screen.dart';
+import 'package:mada/screens/intro/welcome_screen.dart';
 import 'package:mada/theme/app_theme.dart';
 import 'package:mada/theme/theme_provider.dart';
 import 'package:provider/provider.dart';
@@ -130,7 +130,7 @@ class _SplashScreenState extends State<SplashScreen>
     Navigator.pushReplacement(
       context,
       PageRouteBuilder(
-        pageBuilder: (context, animation, secondaryAnimation) => LoginScreen(),
+        pageBuilder: (context, animation, secondaryAnimation) => WelcomeScreen(),
         transitionDuration: Duration(milliseconds: 800),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           return FadeTransition(
@@ -146,12 +146,6 @@ class _SplashScreenState extends State<SplashScreen>
         },
       ),
     );
-
-    if (!isLoggedIn) {
-      Navigator.pushNamedAndRemoveUntil(context, '/login', (route) => false);
-    } else {
-      Navigator.pushNamedAndRemoveUntil(context, '/navbar', (route) => false);
-    }
   }
 
   Widget _buildAnimatedLogo(ThemeProvider themeProvider) {
